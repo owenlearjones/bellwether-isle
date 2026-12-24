@@ -43,18 +43,19 @@ const bounty=n=>{const lap=(n-1)/QUARRY.length|0,q=QUARRY[(n-1+lap*7)%QUARRY.len
   return{k:q[0],n:q[1]+(lap?' '+EPITHET[(n*3)%EPITHET.length]:''),land:q[2],mv:mv.slice(0,known),col:q[4],sc:q[5],say:q[6],call:q[7]||'wolf',tr,hp:3800+n*620,a:23+n*1.35,s:42+Math.min(20,n)}};
 const LAND={[GRASS]:'the Low Meadows',[WOOD]:'Mosswood',[MARSH]:'Heron Marsh',[DESERT]:'the Amber Waste',[SNOW]:'the White Reach'};
 // A clear piece of open ground in the right land, away from towns, ruins and the last hunt
-function lair(n){const b=bounty(n).land,o=S.bty,ok=(x,y,need)=>{const i=at(x,y);if(!REACH[i]||bio[i]!=b||tile[i]==BRIDGE||near(x,y,9)||RUINS.some(r=>Math.hypot(r.x-x,r.y-y)<8)||o.x&&Math.hypot(o.x-x,o.y-y)<16)return 0;let c=0,t=0;for(let j=-5;j<=5;j++)for(let k=-5;k<=5;k++)if(j*j+k*k<=26){t++;if(inb(x+k,y+j)&&REACH[at(x+k,y+j)])c++}return c/t>=need};
+const lair=n=>openGround(bounty(n).land,n,S.bty);
+function openGround(b,n,o){const ok=(x,y,need)=>{const i=at(x,y);if(!REACH[i]||bio[i]!=b||tile[i]==BRIDGE||near(x,y,9)||RUINS.some(r=>Math.hypot(r.x-x,r.y-y)<8)||CHESTS.some(c=>Math.hypot(c.x-x,c.y-y)<5)||o.x&&Math.hypot(o.x-x,o.y-y)<16)return 0;let c=0,t=0;for(let j=-5;j<=5;j++)for(let k=-5;k<=5;k++)if(j*j+k*k<=26){t++;if(inb(x+k,y+j)&&REACH[at(x+k,y+j)])c++}return c/t>=need};
   for(const need of[.9,.8,.65,.4])for(let i=0;i<900;i++){const x=12+hash(n,i,61)*(N-24)|0,y=12+hash(n,i,62)*(N-24)|0;if(ok(x,y,need))return{x,y}}return{x:88,y:110}}
 QUESTS.bounty={n:'Bounty',who:'rook',goal:()=>S.bty.got,d(){const b=bounty(S.bty.lv);return S.bty.got?`${b.n} is beaten. Take the proof to Rook at the Great Bell.`:`Hunt ${b.n} in ${LAND[b.land]}.`}};
 function bountyLoad(){if(!S.bty||typeof S.bty!='object')S.bty={};const o=S.bty;o.lv=Math.max(1,o.lv|0);if(S.q.bounty==1&&!(REACH[at(o.x|0,o.y|0)]))Object.assign(o,lair(o.lv))}
 const bountyPay=n=>({g:180+n*45,xp:Math.round(need()*.55)});
 function bountyRows(){if(S.q.main!=4)return'';const n=S.bty.lv;return`<h3>Bounties</h3>`+row(rank(n),`${n-1?`${n-1} brought in. `:''}Your next bounty is level ${n}. Rook gives them out at the Great Bell`)}
 // ---------- the hunt ----------
-const onLand=(x,y)=>inb(x>>4,y>>4)&&REACH[at(x>>4,y>>4)];
-function bountyStep(){const o=S.bty;if(S.q.bounty!=1||o.got||boss||pl.dead||Math.hypot(pl.x-o.x*16-8,pl.y-o.y*16-8)>112)return;const b=bounty(o.lv),hp=Math.round(b.hp*diff().hp),x=o.x*16+8,y=o.y*16+8;
+const onLand=(x,y)=>inb(x>>4,y>>4)&&(area?!block[at(x>>4,y>>4)]:REACH[at(x>>4,y>>4)]);
+function bountyStep(){const o=S.bty;if(S.q.bounty!=1||o.got||boss||fight||pl.dead||Math.hypot(pl.x-o.x*16-8,pl.y-o.y*16-8)>112)return;const b=bounty(o.lv),hp=Math.round(b.hp*diff().hp),x=o.x*16+8,y=o.y*16+8;
   boss={k:b.k,d:{n:b.n,hp:b.hp,a:b.a,s:b.s,xp:Math.round(need()*.3),g:60+o.lv*8,col:b.col,call:b.call,mv:b.mv,fly:FOES[b.k]?.fly||BOSSES[b.k]?.fly},bty:1,boss:1,tr:b.tr,sc:b.sc,x,y,hp,max:hp,r:17,st:'rest',t:1.8,a:0,flip:1,col:b.col,hx:x,hy:y,kx:0,ky:0};foes=[boss];$('bossN').textContent=`${b.n}, level ${o.lv}`;$('boss').hidden=false;sfx('boom')}
-async function bountyDown(b){S.bty.got=1;$('boss').hidden=true;if(!calm)shake=9;sfx('win');S.side='bounty';toast(`${b.d.n} is beaten. Take the proof to Rook`);hud();save()}
-function traits(b,dt){if(onLand(b.x,b.y)){b.gx=b.x;b.gy=b.y}else if(b.st=='rest'){const x=(b.gx??b.hx)-b.x,y=(b.gy??b.hy)-b.y,q=Math.hypot(x,y)||1,v=Math.min(q,160*dt);b.x+=x/q*v;b.y+=y/q*v}
+async function bountyDown(b){if(b.tale)return shadeDown(b);S.bty.got=1;$('boss').hidden=true;if(!calm)shake=9;sfx('win');S.side='bounty';toast(`${b.d.n} is beaten. Take the proof to Rook`);hud();save()}
+function traits(b,dt){if(b.k=='quiet')quietPhase(b);if(onLand(b.x,b.y)){b.gx=b.x;b.gy=b.y}else if(b.st=='rest'){const x=(b.gx??b.hx)-b.x,y=(b.gy??b.hy)-b.y,q=Math.hypot(x,y)||1,v=Math.min(q,160*dt);b.x+=x/q*v;b.y+=y/q*v}
   const has=k=>b.tr.includes(k);if(b.hp<(b.lasthp??b.hp))b.calm=0;b.lasthp=b.hp;b.calm=(b.calm||0)+dt;
   if(has('burning')&&(b.bt=(b.bt??2)-dt)<0){b.bt=2.4;zone(pl.x,pl.y,18,1,b.d.a*.6,'#ff7a2a')}
   if(has('mending')&&b.calm>3&&b.hp<b.max){b.hp=Math.min(b.max,b.hp+b.max*.012*dt);b.lasthp=b.hp;if(R()<.2)parts.push({x:b.x+rnd(-12,12),y:b.y,vx:0,vy:0,h:rnd(.4,1.4),vh:1.2,t:.5,c:'#8fe06a',s:3})}

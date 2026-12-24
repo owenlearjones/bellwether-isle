@@ -29,7 +29,7 @@ function heroModel(dt){const x=pl.x/16,z=pl.y/16,y=ease(pl,heightAt(pl.x,pl.y),d
 function foeModel(f,dt){if(f.hide&&(!f.z||f.z>66))return;const R=rig(f.k),x=f.x/16,z=f.y/16,mv=Math.hypot(f.x-(f.lx??f.x),f.y-(f.ly??f.y))/(dt||.016);f.lx=f.x;f.ly=f.y;f.run=(f.run||0)+((mv>6?1:0)-(f.run||0))*Math.min(1,dt*10);const w=f.st=='wind'||f.boss&&f.st=='charge'&&!f.n;
   let a=f.st=='idle'?(f.wx||f.wy?Math.atan2(f.wy,f.wx):f.fa??0):f.st=='wind'||f.st=='hit'||f.st=='charge'?Math.atan2(f.ay,f.ax):Math.atan2(pl.y-f.y,pl.x-f.x);if(f.k=='warden'&&f.face!=null&&f.st!='idle')a=f.face;turn(f,a,dt,f.k=='warden'?20:9);const y=ease(f,heightAt(f.x,f.y),dt)+(f.z||0)/16+(f.d.fly?.15+Math.sin(f.a*3)*.12:0);
   pose(R,R.pose(f,f.a,f.run,w||f.d.mv&&['wave','call','rain','cross','fan','ring','lance','slam'].includes(f.st)),trs(x,y,z,0,-f.fa,0,R.s*(f.sc||(f.elite?1.3:1))),f.flash>0||f.fuse>.9&&(clock*14|0)%2?.85:w&&(clock*12|0)%2?.35:0,f.ice>0?.7:0)}
-const QMARK=p=>{for(const q in QUESTS)if(QUESTS[q].who==p.id){if(S.q[q]==1&&QUESTS[q].goal())return 'mark2';if(!S.q[q]&&q!='letter'&&q!='bounty')return 'mark2'}if(p.id=='rook')return S.q.main==4&&S.q.bounty!=1?'mark2':'';return p.id=='maud'&&!S.q.main?'mark':p.id=='odo'&&!S.q.letter?'mark2':''};
+const QMARK=p=>{if(taleWho()==p.id)return 'mark';for(const q in QUESTS)if(QUESTS[q].who==p.id){if(S.q[q]==1&&QUESTS[q].goal())return 'mark2';if(!S.q[q]&&q!='letter'&&q!='bounty')return 'mark2'}if(p.id=='rook')return S.q.main==4&&S.q.bounty!=1?'mark2':'';return p.id=='maud'&&!S.q.main?'mark':p.id=='odo'&&!S.q.letter?'mark2':''};
 // ---- frame ----
 const lerp3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),lin=h=>rgb(h).map(v=>Math.pow(v/255,2.2));
 const PAL={[GRASS]:['#bfe3ea','#5fb0dc'],[WOOD]:['#b4d8c4','#64aab8'],[MARSH]:['#a9b89a','#7f9a8c'],[DESERT]:['#f3d9a4','#7fbcd8'],[SNOW]:['#dfeaf2','#8fb8dc']};for(const k in PAL)PAL[k]=PAL[k].map(lin);
@@ -47,13 +47,13 @@ function draw(){const dt=draw.dt,title=mode=='title';if(title)orbit.yaw=clock*.0
   // what to draw
   DL=[];const near3=(x,y,r=44)=>Math.hypot(x/16-cx,y/16-cz)<r,L=[];
   const light=(x,y,z,r,c)=>L.push([Math.hypot(x-cx,z-cz),x,y,z,r,c]);
-  if(area)drawArea(light,near3);else{for(const id in ENTR){const e=ENTR[id];if(!near3(e.x*16,e.y*16))continue;const x=e.x+.5,z=e.y+.5,y=rawH(x*16,z*16);put(OBM.door,trs(x,y,z),0,0,1);put(OBM.swirl,trs(x,y+.95,z,0,0,clock*1.4),0,0,1);light(x,y+1,z+.9,4.5,[.5,.3,.9])}
+  if(area)drawArea(light,near3);else{taleDraw(near3,light);for(const id in ENTR){const e=ENTR[id];if(!near3(e.x*16,e.y*16))continue;const x=e.x+.5,z=e.y+.5,y=rawH(x*16,z*16);put(OBM.door,trs(x,y,z),0,0,1);put(OBM.swirl,trs(x,y+.95,z,0,0,clock*1.4),0,0,1);light(x,y+1,z+.9,4.5,[.5,.3,.9])}
   if(E.nt>.1)for(const h of HOUSES)if(Math.hypot(h.x-cx,h.y-cz)<22)light(h.x+2,1.8+rawH(h.x*16,h.y*16),h.y+1.8,6,[1.5*E.nt,.95*E.nt,.42*E.nt]);
   for(const id in STONEPOS){const s=STONEPOS[id];if(!near3(s.x*16,s.y*16))continue;const on=S.way.includes(id)||title,y=rawH(s.x*16+8,s.y*16+8);put(OBM[on?'stone1':'stone0'],trs(s.x+.5,y,s.y+.5),0,0,1);if(on)light(s.x+.5,y+1.3,s.y+1.3,4.5,[.1,.55+.5*E.nt,.5+.45*E.nt])}
   CHESTS.forEach((c,i)=>{const x=c.x*16+8,z=c.y*16+8;if(!near3(x,z,36))return;const y=rawH(x,z),o=S.chests.includes(i);put(OBM.chest,trs(x/16,y,z/16));put(OBM.lid,trs(x/16,y+.46,z/16-(o?.25:0),o?-1.5:0));if(!o)put(OBM.gold,trs(x/16,y,z/16))});
   if(!title)HERBS.forEach((h,i)=>{const x=h.x*16+8,z=h.y*16+8;if(near3(x,z,32)&&herbUp(i)){const y=rawH(x,z);put(OBM.herb,trs(x/16,y,z/16,0,i,0,1.25));if(E.nt>.2)light(x/16,y+.5,z/16,2.6,[.35*E.nt,.42*E.nt,.8*E.nt])}});
   if(near3(P.bell.x*16,P.bell.y*16)){const y=rawH(P.bell.x*16,(P.bell.y-2)*16),won=S.q.main>2;put(OBM.tower,trs(P.bell.x,y,P.bell.y-2),0,0,1);put(OBM[won?'bell1':'bell0'],trs(P.bell.x,y+3.65,P.bell.y-2,0,0,won?Math.sin(clock*2.2)*(S.q.main==4?.12:.35):.09),0,0,1)}
-  for(const p of PEOPLE)if(near3(p.x,p.y,34)){const y=heightAt(p.x,p.y),R=LOOKS[p.id];turn(p,p.ang??1.57,dt,8);pose(R,walkPose(0,0,{bob:Math.sin(clock*2+p.x)*.014,look:Math.sin(clock*.5+p.x)*.25}),trs(p.x/16,y,p.y/16,0,-p.fa,0,R.s),0,0);const mk=!title&&QMARK(p);if(mk)put(OBM[mk],trs(p.x/16,y+1.95+Math.sin(clock*3.5)*.08,p.y/16,0,clock*2,0,1.1))}
+  for(const p of PEOPLE)if(!p.hid?.()&&near3(p.x,p.y,34)){const y=heightAt(p.x,p.y),R=LOOKS[p.id];turn(p,p.ang??1.57,dt,8);pose(R,walkPose(0,0,{bob:Math.sin(clock*2+p.x)*.014,look:Math.sin(clock*.5+p.x)*.25}),trs(p.x/16,y,p.y/16,0,-p.fa,0,R.s),0,0);const mk=!title&&QMARK(p);if(mk)put(OBM[mk],trs(p.x/16,y+1.95+Math.sin(clock*3.5)*.08,p.y/16,0,clock*2,0,1.1))}
   }
   if(!title){heroModel(dt);drawLoot(light)}for(const f of foes)if(near3(f.x,f.y))foeModel(f,dt);
   const hy=(pl.gh||0)+.7;if(!title&&E.nt>.05)light(pl.x/16,hy+1,pl.y/16,S.charm=='lamp'?10.5:6.5,[1.15*E.nt,.8*E.nt,.42*E.nt]);for(const s of shots){const c=c3(s.c);light(s.x/16,heightAt(s.x,s.y)+.9,s.y/16,4,c.map(v=>v/255*1.1))}

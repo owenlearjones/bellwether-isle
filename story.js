@@ -37,7 +37,7 @@ const BOSSES={
   king:{n:'The Fog King',hp:3500,a:38,s:46,xp:1200,g:800,col:'#a4b4c8'},
 };
 const QUESTS={
-  main:{n:'The three tongues',d:()=>S.q.main==1?`${tongues()} of 3 tongues. Next: ${!S.dead.stag?'the stag, west (level 5)':!S.dead.scarab?'the beetle, south-east (level 8)':'the owl, north-west (level 11)'}.`:S.q.main==2?'Hang the tongues in the Great Bell and ring it.':S.q.main==3?'Put the Fog King to rest at the Great Bell.':'The bell rings again over the isle.',end:4},
+  main:{n:'The three tongues',d:()=>S.q.main==1?`${tongues()} of 3 tongues. Next: ${!S.dead.stag?'the stag, west (level 5)':!S.dead.scarab?'the beetle, south-east (level 8)':'the owl, north-west (level 11)'}.`:S.q.main==2?'Hang the tongues in the Great Bell and ring it.':S.q.main==3?'Put the Fog King to rest at the Great Bell.':taleTask(),end:4},
   crab:{n:'Crab supper',d:()=>`Bess needs 5 rock crabs from the beach: ${Math.min(5,S.k.crab||0)} of 5.`,goal:()=>(S.k.crab||0)>=5,who:'bess'},
   lamp:{n:'Tam\u2019s lantern',d:()=>S.it.lantern?'Bring the lantern back to Tam in Saltwick.':'Find Tam\u2019s lantern in the Sunken Chapel, out in the marsh.',goal:()=>S.it.lantern,who:'tam'},
   herb:{n:'Moonwort',d:()=>`Gather moonwort in the marsh and forest for Wren: ${Math.min(6,S.it.herb||0)} of 6.`,goal:()=>(S.it.herb||0)>=6,who:'wren'},
