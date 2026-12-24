@@ -185,7 +185,7 @@ function areaFocus(t){const A=area,s=st();A.ents.forEach((e,i)=>{const x=e.x*16+
 const spikeUp=e=>{const q=(area.t+e.p)%2.6;return q<1.3?0:q<1.7?.18:1};
 function areaStep(dt){const A=area,s=st();A.t+=dt;for(const e of A.ents)if(e.glow>0)e.glow-=dt;
   // rooms fill with monsters the first time you come near
-  A.rooms.forEach(([x,y,w,h],k)=>{if(A.woke[k]||boss||Math.hypot(pl.x/16-x,pl.y/16-y)>Math.max(w,h)+6)return;A.woke[k]=1;if(x==A.bx&&y==A.by)return;const n=2+(w*h>60?1:0);let c=0;for(let q=0;q<60&&c<n;q++){const X=(x+rnd(-.7,.7)*w)*16,Y=(y+rnd(-.7,.7)*h)*16;if(!free(X,Y,8)||Math.hypot(X-pl.x,Y-pl.y)<70)continue;spawn(A.foes[(c+k)%A.foes.length],X,Y);c++}});
+  A.rooms.forEach(([x,y,w,h],k)=>{if(A.woke[k]||boss||Math.hypot(pl.x/16-x,pl.y/16-y)>Math.max(w,h)+6)return;A.woke[k]=1;if(x==A.bx&&y==A.by)return;const n=2+(w*h>60?1:0)-(s.cl?.[k]||0);let c=0;for(let q=0;q<60&&c<n;q++){const X=(x+rnd(-.7,.7)*w)*16,Y=(y+rnd(-.7,.7)*h)*16;if(!free(X,Y,8)||Math.hypot(X-pl.x,Y-pl.y)<70)continue;spawn(A.foes[(c+k)%A.foes.length],X,Y);foes[foes.length-1].room=k;c++}});
   foes=foes.filter(f=>f.boss||dist(f,pl)<620);
   if(!s.done&&!boss&&!pl.dead&&!pl.leap&&Math.hypot(pl.x/16-A.bx,pl.y/16-A.by)<7)raise(A.boss);
   for(const e of A.ents){const d=Math.hypot(pl.x-e.x*16-8,pl.y-e.y*16-8);if(e.k=='spike'&&d<11&&spikeUp(e)==1&&pl.dash<=0)hurt(A.trap,null);if(e.k=='key'&&d<16)touch(e);if(e.k=='pad'&&d<11&&!pl.leap&&!pl.dead&&!boss&&(!e.locked||s.open)){pl.leap={x:pl.x,y:pl.y,X:e.to[0]*16+8,Y:e.to[1]*16+8,t:0};letGo();sfx('dash');puff(pl.x,pl.y,20,['#fff','#ffe27a'],70,40)}}
