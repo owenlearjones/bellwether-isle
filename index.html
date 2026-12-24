@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #mini canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 #menuB{position:absolute;right:3px;top:120px;width:110px;min-height:44px;font-size:17px;background:#0a262fcc;text-shadow:0 2px 0 var(--ink)}
 #menuB b{color:var(--brass);font-weight:500}
-#track{position:absolute;left:6px;top:86px;width:min(50vw,250px);padding:4px 8px;background:#0a262fa6;font-size:15px;line-height:1.25;font-weight:700;text-shadow:0 1px 0 #000,0 0 4px #000a}
+#track{position:absolute;left:6px;top:86px;width:min(50vw,250px);display:grid;gap:5px;font-size:15px;line-height:1.25;font-weight:700;text-shadow:0 1px 0 #000,0 0 4px #000a}
 #boss{position:absolute;left:50%;transform:translateX(-50%);top:168px;width:min(76vw,420px);text-align:center;font-size:18px;text-shadow:0 2px 0 var(--ink)}
 #place{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:32px;text-shadow:0 3px 0 var(--ink);opacity:0;transition:opacity .6s;pointer-events:none}
 #toasts{position:absolute;left:50%;transform:translateX(-50%);top:38%;width:min(84vw,360px);text-align:center;display:grid;gap:6px}
@@ -67,7 +67,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #cool{position:absolute;inset:0;border-radius:50%;pointer-events:none}
 #act{position:absolute;left:50%;bottom:224px;transform:translateX(-50%);white-space:nowrap}
 #stick{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:#0a262f66;border:3px solid #f6e8c366}
-#dist,#dist2,#dist3{display:block;color:var(--brass);font-size:14px}#dist2{color:#7fd0ff}#track b{font-weight:500}#dist3,#track3 b{color:#a5ec84!important}#track2,#track3{margin-top:7px;padding-top:5px;border-top:2px solid #f6e8c333}
+#dist,#dist2,#dist3{display:block;color:var(--brass);font-size:14px}#dist2{color:#7fd0ff}#track b{font-weight:500}#dist3,#track3 b{color:#a5ec84!important}#track>div{position:relative;padding:5px 32px 6px 8px;background:#0a262fb3}
+#hud .x{position:absolute;right:0;top:0;width:44px;height:44px}.x::before,.x::after{content:'';position:absolute;right:7px;top:14px;width:14px;height:3px;background:var(--parch);transform:rotate(45deg);box-shadow:0 0 0 1px #0006}.x::after{transform:rotate(-45deg)}.x:hover::before,.x:hover::after{background:var(--brass)}#coachT{display:block;padding-right:18px}#coach .x::before,#coach .x::after{background:var(--ink);box-shadow:none}
 #stick::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:2px dashed #f6e8c355}#stick.run::after{border:4px solid var(--brass)}#kind,#track2 b,#track3 b{display:block;font:500 15px/1.2 'Pixelify Sans',monospace;color:var(--brass)}#kind.side,#track2 b,#body h3.side{color:#7fd0ff}
 #coach{position:absolute;right:8px;top:178px;z-index:2;width:min(176px,44vw);padding:10px 12px;text-align:left;font:700 15px/1.28 "Alegreya Sans",system-ui,sans-serif;background:var(--parch);color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--brass)}
 #coach{pointer-events:auto;cursor:pointer}#coachB{display:block;width:100%;margin-top:10px;min-height:44px}
@@ -80,10 +81,10 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 </style>
 <div id="hud" hidden>
 <div id="stat"><div class="row px"><span id="lv"></span><span id="gold"></span></div><div class="bar hp"><i id="hp"></i></div><div class="bar mp"><i id="mp"></i></div><div class="bar xp"><i id="xp"></i></div></div>
-<div id="track"><b id="kind"></b><span id="trackT"></span><span id="dist"></span><div id="track3" hidden><b>Level up</b><span id="trackH"></span><span id="dist3"></span></div><div id="track2" hidden><b class="side">Side quest</b><span id="trackS"></span><span id="dist2"></span></div></div>
+<div id="track"><div id="track1"><b id="kind"></b><span id="trackT"></span><span id="dist"></span><button class="x" data-x="main" aria-label="Hide this box"></button></div><div id="track3" hidden><b>Level up</b><span id="trackH"></span><span id="dist3"></span><button class="x" data-x="hunt" aria-label="Close this box and turn off its arrows"></button></div><div id="track2" hidden><b class="side">Side quest</b><span id="trackS"></span><span id="dist2"></span><button class="x" data-x="side" aria-label="Hide the side quest box"></button></div></div>
 <button id="mini" aria-label="Open map"><canvas id="miniC" width="46" height="46"></canvas></button>
 <button id="menuB">Menu <b id="pts"></b></button>
-<div id="coach" hidden><span id="coachT" role="status"></span><button class="btn" id="coachB">Show me</button></div>
+<div id="coach" hidden><span id="coachT" role="status"></span><button class="btn" id="coachB">Show me</button><button class="x" id="coachX" aria-label="Close this tip"></button></div>
 <div id="boss" class="px" hidden><span id="bossN"></span><div class="bar"><i id="bossH"></i></div></div>
 <div id="place" class="px"></div><div id="toasts" role="status"></div>
 <button id="act" class="btn" hidden></button>
@@ -124,6 +125,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .tree li::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:4px;background:#1c5561}.tree li:first-child::before{top:50%}.tree li:last-child::before{bottom:50%}.tree .own::before{background:var(--c)}
 .tree li::after{content:'';position:absolute;left:3px;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--sea);box-shadow:inset 0 0 0 4px #1c5561}.tree .own::after{background:var(--c);box-shadow:0 0 0 3px var(--ink)}.tree .next::after{box-shadow:inset 0 0 0 4px var(--c)}
 .tree .own b{color:var(--c)}.tree .own em{color:var(--c)}.tree .lock b,.tree .lock span{color:#9dbb9f}
+#body .btns{flex:none!important;display:grid;gap:10px}#body .need{display:flex;flex-wrap:wrap;gap:2px 12px;font-style:normal;font-weight:700;margin-top:3px}#body u{text-decoration:none;color:#a5ec84}#body .need .no{color:#ff9a80}.mats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}#body .mats b,#body .mats span{display:block;font-size:16px}#body .mats span{font-size:14px;line-height:1.2;color:#cfdcc9}.mats em{float:right;font:500 18px 'Pixelify Sans',monospace;color:var(--brass)}
 @media(max-width:480px){#tabs button{padding:0 4px;font-size:14px}}
 #body .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 3px}#body .diff .btn{min-width:0;padding:8px 6px}@media(max-width:480px){#body .diff .btn{padding:8px 2px;font-size:15px}}#foot{padding:12px 16px 14px;background:var(--deep);text-align:center}#foot .btn{width:min(320px,100%)}
 #fade{position:fixed;inset:0;background:#050d10;opacity:0;pointer-events:none;transition:opacity .35s}
@@ -131,5 +133,5 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <div id="talk" hidden><div><canvas id="face" width="18" height="22"></canvas><div><h3 id="who"></h3><p id="say"></p></div><div id="opts"></div></div></div>
 <div id="panel" hidden><header><div id="tabs" role="tablist"></div><button class="btn" id="closeP" aria-label="Close" style="padding:8px 14px"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="4" style="display:block"><path d="M4 4l16 16M20 4 4 20"/></svg></button></header><div id="body"></div><footer id="foot"><button class="btn" id="leave">Save and leave game</button></footer></div>
 <div id="fade"></div><p id="nogl" hidden>This game needs 3D graphics (WebGL 2), and this browser has them turned off.</p>
-<script src="gl.js"></script><script src="world.js"></script><script src="models.js"></script><script src="story.js"></script><script src="areas.js"></script><script src="game.js"></script><script src="view.js"></script><script>requestAnimationFrame(frame)</script>
+<script src="gl.js"></script><script src="world.js"></script><script src="models.js"></script><script src="story.js"></script><script src="areas.js"></script><script src="loot.js"></script><script src="game.js"></script><script src="view.js"></script><script>requestAnimationFrame(frame)</script>
 </body></html>

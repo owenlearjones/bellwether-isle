@@ -55,7 +55,7 @@ function draw(){const dt=draw.dt,title=mode=='title';if(title)orbit.yaw=clock*.0
   if(near3(P.bell.x*16,P.bell.y*16)){const y=rawH(P.bell.x*16,(P.bell.y-2)*16),won=S.q.main>2;put(OBM.tower,trs(P.bell.x,y,P.bell.y-2),0,0,1);put(OBM[won?'bell1':'bell0'],trs(P.bell.x,y+3.65,P.bell.y-2,0,0,won?Math.sin(clock*2.2)*(S.q.main==4?.12:.35):.09),0,0,1)}
   for(const p of PEOPLE)if(near3(p.x,p.y,34)){const y=heightAt(p.x,p.y),R=LOOKS[p.id];turn(p,p.ang??1.57,dt,8);pose(R,walkPose(0,0,{bob:Math.sin(clock*2+p.x)*.014,look:Math.sin(clock*.5+p.x)*.25}),trs(p.x/16,y,p.y/16,0,-p.fa,0,R.s),0,0);const mk=!title&&QMARK(p);if(mk)put(OBM[mk],trs(p.x/16,y+1.95+Math.sin(clock*3.5)*.08,p.y/16,0,clock*2,0,1.1))}
   }
-  if(!title)heroModel(dt);for(const f of foes)if(near3(f.x,f.y))foeModel(f,dt);
+  if(!title){heroModel(dt);drawLoot(light)}for(const f of foes)if(near3(f.x,f.y))foeModel(f,dt);
   const hy=(pl.gh||0)+.7;if(!title&&E.nt>.05)light(pl.x/16,hy+1,pl.y/16,S.charm=='lamp'?10.5:6.5,[1.15*E.nt,.8*E.nt,.42*E.nt]);for(const s of shots){const c=c3(s.c);light(s.x/16,heightAt(s.x,s.y)+.9,s.y/16,4,c.map(v=>v/255*1.1))}
   L.sort((a,b)=>a[0]-b[0]);const l4=new Float32Array(NL*4),lc=new Float32Array(NL*3);for(let i=0;i<NL;i++){const q=L[i];l4[i*4+3]=.01;if(q){l4.set(q.slice(1,5),i*4);lc.set(q[5],i*3)}}
   // sun shadows
