@@ -12,7 +12,7 @@ const TRAIT={
   a:{thorns:['thorns','Hurts monsters that hit you'],stout:['the bear','30 more health'],sage:['the sage','25 more magic'],warm:['mending','Health slowly returns, even in a fight'],light:['the wind','Move a little faster'],luck:['luck','Monsters drop loot more often']}};
 // Found gear is named by its parts, like b1~2~ember: base, rarity, power
 function reg(id){id=String(id);const own=(o,k)=>Object.hasOwn(o,k);if(own(WEAPONS,id)||own(ARMOURS,id))return 1;const m=/^([ba][0-4])~([123])~(\w+)$/.exec(id);if(!m)return 0;const w=m[1][0]=='b',T=TRAIT[w?'w':'a'];if(!own(T,m[3]))return 0;const r=+m[2],t=T[m[3]],b=w?WEAPONS[m[1]]:ARMOURS[m[1]],n=`${RAR[r]} ${b.n} of ${t[0]}`,v=x=>Math.round(x*(1+r*.1))+r;
-  if(w){WEAPONS[id]={n,a:v(b.a),r,t:t[1]};SWM[id]=SWM[m[1]]}else ARMOURS[id]={n,d:v(b.d),r,t:t[1]};return 1}
+  if(w){WEAPONS[id]={n,a:v(b.a),r,t:t[1]};SWM[id]=SWM[m[1]];globalThis.shape?.(id)}else ARMOURS[id]={n,d:v(b.d),r,t:t[1]};return 1}
 const isW=id=>!!WEAPONS[id],found1=id=>id.includes('~'),trait=id=>id.split('~')[2]||'',wt=()=>trait(S.weapon),at1=()=>trait(S.armour);
 const upOf=id=>S.up[id]||0,atk=(id,u=upOf(id))=>WEAPONS[id].a+u*Math.max(1,Math.round(WEAPONS[id].a*.08)),arm=(id,u=upOf(id))=>ARMOURS[id].d+u,val=(id,u)=>isW(id)?atk(id,u):arm(id,u);
 const nameOf=id=>(isW(id)?WEAPONS:ARMOURS)[id].n+(upOf(id)?' +'+upOf(id):''),brewOn=k=>(S.brew[k]||0)>S.played;
@@ -42,7 +42,7 @@ const RECIPES={
   forgeW:{n:'Forge a weapon',t:()=>`A surprise ${WEAPONS['b'+heroTier()].n} with a random power. It could be Fine, Rare or Legendary`,m:()=>({iron:4+heroTier(),shell:2}),g:()=>40+heroTier()*50,go(){return takeGear(makeGear(heroTier(),1,'w'))}},
   forgeA:{n:'Forge armour',t:()=>`A surprise ${ARMOURS['a'+heroTier()].n} with a random power. It could be Fine, Rare or Legendary`,m:()=>({hide:4+heroTier(),iron:2}),g:()=>40+heroTier()*50,go(){return takeGear(makeGear(heroTier(),1,'a'))}},
   crown:{n:'Keeper\u2019s crown',t:'A charm. Attack and spell power up by a fifth',m:{core:2,dust:8},g:()=>300,off:()=>S.charms.includes('crown'),go(){S.charms.push('crown')}},
-  dawn:{n:'Dawnbringer',t:'Attack 42. The strongest sword on the isle',m:{core:4,crystal:12,iron:10},g:()=>800,off:()=>S.weapons.includes('dawn'),go(){S.weapons.push('dawn')}}};
+  dawn:{n:'Dawnbringer',t:'Attack 42. The strongest weapon on the isle',m:{core:4,crystal:12,iron:10},g:()=>800,off:()=>S.weapons.includes('dawn'),go(){S.weapons.push('dawn')}}};
 const calls=v=>typeof v=='function'?v():v,canPay=(m,g)=>S.gold>=g&&Object.keys(m).every(k=>(S.mat[k]||0)>=m[k]);
 const pay=(m,g)=>{S.gold-=g;for(const k in m)S.mat[k]-=m[k]};
 const costText=(m,g)=>'<i class="need">'+[...Object.keys(m).map(k=>[MATS[k].n,S.mat[k]||0,m[k]]),...(g?[['Gold',S.gold,g]]:[])].map(([n,h,q])=>`<u class="${h<q?'no':''}">${n} ${Math.min(h,9999)}/${q}</u>`).join('')+'</i>';

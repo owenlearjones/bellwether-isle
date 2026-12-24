@@ -6,7 +6,7 @@ const BOW=(()=>{const t=T(),c='#8c5a30';for(let i=-3;i<=3;i++)t.add(B,c,.2-Math.
 // S.kit.s: 0 not met, 1 travelling together, 2 the wreck, 3 the campfire, 4 the voice thief, 6 finished. on: walking with you
 const kt={x:0,y:0,fx:0,fy:1,walk:0,cd:0,hl:0,down:0,stuck:0,bt:0,bark:'',chat:60,tick:0};
 const kitOn=()=>S.kit.on&&S.kit.s>0,kitWants=()=>S.kit.s==1&&S.kit.n>=10;
-const kitPower=()=>power()*(S.kit.gift=='bow'?.42:.6);
+const kitPower=()=>power()/hr().pw*(S.kit.gift=='bow'?.42:.6);
 function kitLoad(){const o=S.kit;if(!o||typeof o!='object'||Array.isArray(o))S.kit={s:0,on:0,n:0,said:{}};const k=S.kit;k.s=clamp(k.s|0,0,6);k.n=k.n|0;if(!k.said||typeof k.said!='object')k.said={};if(k.s&&S.q.kit!=9)S.q.kit=k.s==6?9:1;Object.assign(kt,{x:pl.x,y:pl.y+18,down:0,cd:1,hl:0,bt:0,bark:'',chat:60,stuck:0,gh:null});pl.ride=0}
 function kitWarp(){for(let q=0;q<30;q++){const a=q?R()*6.283:Math.atan2(-pl.fy,-pl.fx),x=pl.x+Math.cos(a)*22,y=pl.y+Math.sin(a)*22;if(free(x,y,4)||q==29){kt.x=q==29?pl.x:x;kt.y=q==29?pl.y:y;kt.stuck=0;kt.gh=null;return}}}
 // Something short for Kit to say
@@ -49,7 +49,7 @@ function kitTarget(){const p=PEOPLE.find(p=>p.id=='kit'),home={x:p.x,y:p.y};if(!
 QUESTS.kit={n:'What the tide took',who:'kit',goal:()=>kitWants(),d:()=>{const s=S.kit.s;return!S.kit.on?'Kit is waiting for you at the Great Bell.':s==1?S.kit.n<10?`Fight beside Kit: ${S.kit.n} of 10 monsters.`:'Kit has something to tell you. Stand still and talk to them.':s==2?'Go with Kit to the wreck of the Kittiwake, on the beach.':s==3?'Look for Wyn\u2019s campfire in Heron Marsh. Good from level 8.':'Follow Wyn\u2019s tracks into the White Reach. Good from level 11.'}};
 HINTS.kit=['kit','Kit, an archer at the Great Bell',3];
 async function kitTalk(p={id:'kit',name:'Kit'}){const k=S.kit;
-  if(!k.s){if(S.lvl<3&&!S.ng){await tell(p,'You have a sword. Good. You have no scars. Less good. Come back when you are level 3, and we will talk.');return}
+  if(!k.s){if(S.lvl<3&&!S.ng){await tell(p,'You have a weapon. Good. You have no scars. Less good. Come back when you are level 3, and we will talk.');return}
     await tell(p,'You are the one going after the tongues. I have been watching you fight. You leave your left side open, and nobody is standing there.');
     if(await choose(p,'I could stand there. I am Kit. I have a bow, and I do not eat much. That is a lie. I eat a lot.',['Come with me','Not now'])==0){Object.assign(k,{s:1,on:1});S.q.kit=1;S.side='kit';sfx('win');kitWarp();toast('Kit joins you');hud();save();await tell(p,'I will shoot what you are fighting, and throw you a herb if you look bad. If I get knocked down, stand near me and I will get up faster.')}else await tell(p,'I am here all day. Every day, in fact.');return}
   if(!k.on){if(await choose(p,'Ready when you are.',['Come with me','Stay here'])==0){k.on=1;kitWarp();hud();save()}return}
