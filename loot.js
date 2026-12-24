@@ -25,7 +25,7 @@ const matText=o=>Object.keys(o).map(k=>o[k]+' '+MATS[k].n.toLowerCase()).join(',
 function takeGear(id){const l=isW(id)?S.weapons:S.armours;if(l.includes(id)){const o=scrap(id);for(const k in o)getMat(k,o[k]);return matText(o)}l.push(id);return nameOf(id)+(val(id)>val(isW(id)?S.weapon:S.armour)?', better than yours':'')}
 let drops=[];
 const TIER={stag:1,scarab:2,owl:3,king:4,morel:1,abbot:1,cinder:2,heart:3,herald:4};
-function dropLoot(f){if(f.boss){getMat('core');const g=takeGear(makeGear(TIER[f.k]||0,2));toast('Found a Keeper heart');toast('Found '+g);return}
+function dropLoot(f){if(f.bty)return;if(f.boss){getMat('core');const g=takeGear(makeGear(TIER[f.k]||0,2));toast('Found a Keeper heart');toast('Found '+g);return}
   const luck=at1()=='luck'?1.5:1,x=f.d.xp,tier=x<16?0:x<28?1:x<40?2:x<60?3:4;let k=R()<.6*luck?MDROP[f.k]:R()<.2?'iron':'';if(k){getMat(k);say(f.x,f.y,'+1 '+MATS[k].n,'#cfe8d8',7,1.1)}
   if(R()<.06*luck){const id=makeGear(tier);if(free(f.x,f.y,4))drops.push({x:f.x,y:f.y,id,t:0});else toast('Found '+takeGear(id))}}
 const grab=d=>{drops=drops.filter(q=>q!=d);sfx('coin');puff(d.x,d.y,12,[RCOL[+d.id.split('~')[1]],'#fff'],60,30);toast('Found '+takeGear(d.id));save()};

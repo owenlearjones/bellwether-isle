@@ -17,51 +17,51 @@ Object.assign(FOES,{
   shard:{n:'Shardling',hp:124,a:30,s:58,xp:55,g:22,ai:'melee'},
   gale:{n:'Gale hawk',hp:128,a:29,s:62,xp:70,g:26,ai:'lunge',fly:1}});
 Object.assign(BOSSES,{
-  morel:{n:'Mother Morel',hp:640,a:13,s:26,xp:190,g:130,col:'#d58cff',call:'shroom',mv:['wave','call','roots','ring']},
-  abbot:{n:'The Drowned Abbot',hp:900,a:14,s:36,xp:300,g:190,col:'#7ff0c8',call:'monk',mv:['spiral','cross','call','blink']},
-  cinder:{n:'Cinderjaw',hp:1450,a:22,s:42,xp:460,g:260,col:'#ff8a3a',call:'imp',mv:['charge','rain','wave','fan']},
-  heart:{n:'The Prism Heart',hp:2050,a:29,s:34,xp:700,g:380,col:'#8fe8ff',call:'shard',fly:1,mv:['ring','cross','spiral','rain','call']},
-  herald:{n:'The Storm Herald',hp:2900,a:33,s:54,xp:1000,g:560,col:'#ffe27a',call:'gale',fly:1,mv:['dive','cross','fan','rain','charge','wave']}});
+  morel:{n:'Mother Morel',hp:740,a:14,s:28,xp:190,g:130,col:'#d58cff',call:'shroom',mv:['wave','call','roots','ring']},
+  abbot:{n:'The Drowned Abbot',hp:960,a:12,s:38,xp:300,g:190,col:'#7ff0c8',call:'monk',mv:['spiral','cross','call','blink']},
+  cinder:{n:'Cinderjaw',hp:1650,a:23,s:44,xp:460,g:260,col:'#ff8a3a',call:'imp',mv:['charge','rain','wave','fan']},
+  heart:{n:'The Prism Heart',hp:2350,a:31,s:36,xp:700,g:380,col:'#8fe8ff',call:'shard',fly:1,mv:['ring','cross','spiral','rain','call']},
+  herald:{n:'The Storm Herald',hp:3300,a:35,s:56,xp:1000,g:560,col:'#ffe27a',call:'gale',fly:1,mv:['dive','cross','fan','rain','charge','wave']}});
 // ---------- the areas ----------
 // rooms: [x, y, half width, half height]. ents: things in them. links: [room, room]
 const AREAS={
   under:{n:'The Underwood',ruin:'The Rooted Hall',where:'in the western forest',lv:4,seed:101,boss:'morel',foes:['shroom','shroom','wisp'],trap:10,
     text:'Warm air drifts up between the roots, smelling of rain. Far below, something is glowing.',
-    rooms:[[88,122,6,5],[78,106,8,7],[98,95,9,7],[66,90,7,6],[116,106,7,6],[84,74,10,8],[104,50,12,10]],links:[[0,1],[1,2],[1,3],[2,4],[2,5],[3,5],[5,6]],
-    pools:[[101,97,3,2],[80,77,3,2],[74,108,2,2],[110,45,3,2],[97,55,2,2]],gate:[93,63],
-    ents:[{k:'cap',x:62,y:89},{k:'cap',x:120,y:105},{k:'cap',x:96,y:91},{k:'cap',x:87,y:70},{k:'chest',x:66,y:86,loot:{g:90,pot:2}},{k:'chest',x:116,y:102,loot:{g:70,eth:2}},{k:'chest',x:104,y:46,after:1,loot:{ch:'spore',g:120}}],
+    rooms:[[88,122,6,5],[78,106,8,7],[98,95,9,7],[66,90,7,6],[116,106,7,6],[84,74,10,8],[104,50,12,10],[74,44,7,6],[134,46,7,6],[104,19,12,10],[52,106,7,6],[138,92,7,6]],links:[[0,1],[1,2],[1,3],[2,4],[2,5],[3,5],[5,6],[6,7],[6,8],[6,9],[1,10],[10,3],[4,11]],lair:9,hold:{7:'shroom',8:'bigjel'},gate2:[104,35],
+    pools:[[101,97,3,2],[80,77,3,2],[74,108,2,2],[110,45,3,2],[97,55,2,2],[111,14,3,2],[97,24,2,2]],gate:[93,63],
+    ents:[{k:'cap',x:62,y:89},{k:'cap',x:120,y:105},{k:'cap',x:96,y:91},{k:'cap',x:87,y:70},{k:'chest',x:66,y:86,loot:{g:90,pot:2}},{k:'chest',x:116,y:102,loot:{g:70,eth:2}},{k:'chest',x:104,y:14,after:1,loot:{ch:'spore',g:120}},{k:'cap',x:48,y:105},{k:'cap',x:142,y:91},{k:'rest',x:104,y:51},{k:'chest',x:52,y:102,loot:{g:80,pot:1}},{k:'chest',x:138,y:43,loot:{g:110,eth:1}}],
     sun:[.16,.10,.26],sky:[.20,.16,.36],gnd:[.07,.12,.12],fog:'#1a1438',top:'#0a0818',liq:[.10,.85,.75,.75],lamp:[.55,1.0,.95],mote:[150,255,225],bio:WOOD,
     pal:{9:['#4a3a5c','#55446a','#614f78'],11:['#5a4c70','#66577e','#72638c'],8:['#251c38','#2d2344','#372b52'],1:['#123c44','#164a50','#1a565a']}},
   choir:{n:'The Drowned Choir',ruin:'The Sunken Chapel',where:'in the marsh to the south-west',lv:6,seed:202,boss:'abbot',foes:['monk','bones','bones'],trap:14,hall:1,
     text:'Steps lead down into black water. Under the dripping, you can hear singing.',
-    rooms:[[88,126,4,4],[88,106,7,11],[64,106,7,6],[112,106,7,6],[88,78,10,8],[62,80,6,6],[114,80,6,6],[88,48,12,11]],links:[[0,1],[1,2],[1,3],[1,4],[2,5],[3,6],[5,4],[4,7]],
-    pools:[[83,101,1.3,3],[93,101,1.3,3],[83,111,1.3,3],[93,111,1.3,3],[64,108,2,1.5],[112,108,2,1.5],[80,44,2,3],[96,44,2,3],[80,81,1.4,3],[96,81,1.4,3]],gate:[88,64],
-    ents:[{k:'bell',x:82,y:74,i:0},{k:'bell',x:86,y:73,i:1},{k:'bell',x:90,y:73,i:2},{k:'bell',x:94,y:74,i:3},{k:'tablet',x:88,y:80},{k:'chest',x:62,y:76,loot:{g:140,pot:2}},{k:'chest',x:114,y:76,loot:{g:110,eth:3}},{k:'chest',x:88,y:43,after:1,loot:{ch:'tide',g:180}}],
-    spikes:[[76,105,1,3],[79,105,1,3],[100,105,1,3],[97,105,1,3],[64,95,0,3],[64,92,0,3],[112,95,0,3],[112,92,0,3]],
+    rooms:[[88,126,4,4],[88,106,7,11],[64,106,7,6],[112,106,7,6],[88,78,10,8],[62,80,6,6],[114,80,6,6],[88,48,12,11],[56,48,7,6],[120,48,7,6],[88,16,12,10],[40,106,7,6],[136,106,7,6]],links:[[0,1],[1,2],[1,3],[1,4],[2,5],[3,6],[5,4],[4,7],[7,8],[7,9],[7,10],[2,11],[3,12]],lair:10,hold:{8:'monk',9:'hexer'},gate2:[88,31],
+    pools:[[83,101,1.3,3],[93,101,1.3,3],[83,111,1.3,3],[93,111,1.3,3],[64,108,2,1.5],[112,108,2,1.5],[80,44,2,3],[96,44,2,3],[80,81,1.4,3],[96,81,1.4,3],[80,14,2,3],[96,14,2,3]],gate:[88,64],
+    ents:[{k:'bell',x:82,y:74,i:0},{k:'bell',x:86,y:73,i:1},{k:'bell',x:90,y:73,i:2},{k:'bell',x:94,y:74,i:3},{k:'tablet',x:88,y:80},{k:'chest',x:62,y:76,loot:{g:140,pot:2}},{k:'chest',x:114,y:76,loot:{g:110,eth:3}},{k:'chest',x:88,y:11,after:1,loot:{ch:'tide',g:180}},{k:'key',x:38,y:104,i:0},{k:'key',x:138,y:104,i:1},{k:'rest',x:88,y:50},{k:'chest',x:52,y:46,loot:{g:130,pot:1}},{k:'chest',x:124,y:46,loot:{g:150}}],
+    spikes:[[76,105,1,3],[79,105,1,3],[100,105,1,3],[97,105,1,3],[64,95,0,3],[64,92,0,3],[112,95,0,3],[112,92,0,3],[52,106,1,3],[124,106,1,3],[67,48,1,3],[72,48,1,3],[104,48,1,3],[109,48,1,3],[88,34,0,3]],
     sun:[.12,.22,.24],sky:[.14,.26,.32],gnd:[.06,.10,.10],fog:'#0c2a2e',top:'#041014',liq:[.03,.30,.28,.6],lamp:[1.25,.85,.4],mote:[150,230,210],bio:MARSH,
     pal:{9:['#4c5c5a','#566865','#617370'],11:['#4f605e','#5a6d6a','#667a76'],8:['#1e2c30','#26363a','#2e4044'],1:['#143034','#18383c','#1c4044']}},
   ember:{n:'Emberdeep',ruin:'The Buried Gate',where:'in the eastern desert',lv:9,seed:303,boss:'cinder',foes:['imp','imp','bones'],trap:19,
     text:'The stone is hot to the touch. A red light breathes in and out, a long way down.',
-    rooms:[[54,88,5,5],[74,88,9,8],[76,64,7,6],[76,112,7,6],[102,88,9,8],[104,112,7,6],[104,64,7,6],[134,88,13,11]],links:[[0,1],[1,2],[1,3],[1,4],[4,5],[4,6],[4,7]],
-    pools:[[70,83,3,2],[78,94,3,2],[98,94,3,2],[106,82,3,2],[80,62,2,2],[72,114,2,2],[130,81,3,2],[138,95,3,2],[108,110,2,2]],
-    bands:[[86,83,88,93],[113,83,115,93],[118,83,119,93]],
-    ents:[{k:'lever',x:76,y:60,i:0},{k:'lever',x:76,y:116,i:1},{k:'lever',x:104,y:116,i:2},{k:'chest',x:104,y:60,loot:{w:'cinder',g:160}},{k:'chest',x:80,y:110,loot:{g:130,pot:3}},{k:'chest',x:139,y:88,after:1,loot:{ch:'ember',g:260}}],
-    spikes:[[75,75,0,3],[75,78,0,3],[75,100,0,3],[75,103,0,3],[103,75,0,3]],haz:{c:'#ff7a2a',r:20},
+    rooms:[[54,88,5,5],[74,88,9,8],[76,64,7,6],[76,112,7,6],[102,88,9,8],[104,112,7,6],[104,64,7,6],[134,88,13,11],[134,122,7,6],[160,108,7,6],[134,40,13,11],[48,62,7,6],[50,114,7,6]],links:[[0,1],[1,2],[1,3],[1,4],[4,5],[4,6],[4,7],[7,8],[7,9],[7,10],[2,11],[3,12]],lair:10,hold:{8:'imp',9:'warden'},gate2:[134,65],
+    pools:[[70,83,3,2],[78,94,3,2],[98,94,3,2],[106,82,3,2],[80,62,2,2],[72,114,2,2],[130,81,3,2],[138,95,3,2],[108,110,2,2],[128,34,3,2],[141,46,3,2]],
+    bands:[[86,83,88,93],[113,83,115,93],[118,83,119,93],[116,83,117,93]],
+    ents:[{k:'lever',x:76,y:60,i:0},{k:'lever',x:76,y:116,i:1},{k:'lever',x:104,y:116,i:2},{k:'chest',x:104,y:60,loot:{w:'cinder',g:160}},{k:'chest',x:80,y:110,loot:{g:130,pot:3}},{k:'chest',x:134,y:34,after:1,loot:{ch:'ember',g:260}},{k:'lever',x:46,y:59,i:3},{k:'rest',x:134,y:89},{k:'chest',x:46,y:112,loot:{g:170,eth:1}},{k:'chest',x:164,y:106,loot:{g:180,pot:1}}],
+    spikes:[[75,75,0,3],[75,78,0,3],[75,100,0,3],[75,103,0,3],[103,75,0,3],[132,69,0,7],[132,60,0,7],[62,60,1,7],[62,111,1,7],[132,107,0,7]],haz:{c:'#ff7a2a',r:20},
     sun:[.42,.18,.08],sky:[.34,.16,.12],gnd:[.32,.12,.05],fog:'#3a1008',top:'#140404',liq:[2.6,.75,.10,.94],lamp:[1.7,.62,.18],mote:[255,150,60],bio:DESERT,
     pal:{9:['#4e3a38','#5a4440','#664e48'],11:['#3e3434','#48403e','#524a48'],8:['#231618','#2c1c1c','#362222'],1:['#5a1c0c','#6a2410','#7a2c12']}},
   crystal:{n:'The Crystal Deep',ruin:'The Bellmaker\u2019s Tomb',where:'in the snow to the north',lv:12,seed:404,boss:'heart',foes:['shard','shard','rime'],trap:24,
     text:'Your breath freezes on the stair. The dark below is full of small, cold lights.',
-    rooms:[[88,128,5,5],[88,106,12,10],[62,106,7,6],[114,106,7,6],[88,78,12,8],[88,46,13,11]],links:[[0,1],[1,2],[1,3],[1,4],[4,5]],ice:[1,5],
+    rooms:[[88,128,5,5],[88,106,12,10],[62,106,7,6],[114,106,7,6],[88,78,12,8],[88,46,13,11],[54,48,8,7],[122,48,8,7],[88,16,12,10],[36,102,7,6],[140,102,7,6]],links:[[0,1],[1,2],[1,3],[1,4],[4,5],[5,6],[5,7],[5,8],[2,9],[3,10]],lair:8,hold:{6:'shard',7:'lancer'},gate2:[88,30],spikes:[[68,45,1,7],[108,45,1,7]],ice:[1,5],
     pools:[],gate:[88,62],beam:{x:78,y:84,d:0,to:[83,71]},
-    ents:[{k:'prism',x:93,y:84,d:1},{k:'prism',x:93,y:75,d:0},{k:'prism',x:83,y:75,d:1},{k:'chest',x:58,y:106,loot:{ar:'prism',g:200}},{k:'chest',x:118,y:106,loot:{g:240,pot:3,eth:2}},{k:'chest',x:88,y:41,after:1,loot:{ch:'eye',g:340}}],
+    ents:[{k:'prism',x:93,y:84,d:1},{k:'prism',x:93,y:75,d:0},{k:'prism',x:83,y:75,d:1},{k:'chest',x:58,y:106,loot:{ar:'prism',g:200}},{k:'chest',x:118,y:106,loot:{g:240,pot:3,eth:2}},{k:'chest',x:88,y:11,after:1,loot:{ch:'eye',g:340}},{k:'key',x:33,y:101,i:0},{k:'key',x:143,y:101,i:1},{k:'rest',x:88,y:47},{k:'chest',x:50,y:46,loot:{g:260,pot:1}},{k:'chest',x:126,y:46,loot:{g:240,eth:1}}],
     pillars:[[82,102],[94,102],[85,109],[92,111],[79,107],[98,107]],haz:{c:'#8fe8ff',r:18},
     sun:[.24,.36,.52],sky:[.26,.38,.58],gnd:[.12,.16,.26],fog:'#12284a',top:'#060e22',liq:[.05,.3,.5,.4],lamp:[.45,.95,1.4],mote:[200,240,255],bio:SNOW,
     pal:{9:['#56688a','#627698','#7084a6'],11:['#5c6e90','#687c9e','#768aac'],8:['#22304e','#2a3a5c','#34466a'],13:['#8fc4e0','#a4d6ee','#c0e8fa'],1:['#1c3a5a','#20426a','#244a74']}},
   sky:{n:'The Shattered Sky',ruin:'Lastlight Post',where:'in the far northern snow',lv:14,seed:505,boss:'herald',foes:['gale','gale','wisp'],trap:28,void:1,
     text:'A column of still air stands in the broken tower. Your cloak lifts. Then your boots do.',
-    rooms:[[88,126,6,5],[72,112,6,5],[104,110,6,5],[60,92,7,6],[116,90,7,6],[88,96,7,6],[88,72,7,6],[88,42,13,11],[136,72,6,5],[40,74,6,5]],links:[[0,1],[0,2],[1,3],[2,4],[1,5],[2,5]],
-    pools:[],pads:[[88,92,88,75],[88,77,88,99],[88,67,88,50,1],[88,52,88,70],[119,86,133,74],[137,75,117,92],[57,88,43,76],[39,77,59,94]],
-    ents:[{k:'key',x:57,y:93,i:0},{k:'key',x:119,y:91,i:1},{k:'key',x:92,y:71,i:2},{k:'chest',x:136,y:69,loot:{w:'storm',g:300}},{k:'chest',x:40,y:71,loot:{g:380,pot:4,eth:3}},{k:'chest',x:88,y:36,after:1,loot:{ch:'feather',g:500}}],
+    rooms:[[88,126,6,5],[72,112,6,5],[104,110,6,5],[60,92,7,6],[116,90,7,6],[88,96,7,6],[88,72,7,6],[88,42,13,11],[136,72,6,5],[40,74,6,5],[52,42,7,6],[124,42,7,6],[88,14,13,10],[30,104,7,6],[146,104,7,6]],lair:12,hold:{10:'gale',11:'lancer'},links:[[0,1],[0,2],[1,3],[2,4],[1,5],[2,5]],
+    pools:[],pads:[[88,92,88,75],[88,77,88,99],[88,67,88,50,1],[88,52,88,70],[119,86,133,74],[137,75,117,92],[57,88,43,76],[39,77,59,94],[79,40,56,42],[48,42,81,45],[97,40,120,42],[128,42,95,45],[88,34,88,21,2],[93,20,88,38],[37,72,30,101],[26,104,42,72],[139,71,146,101],[150,104,133,72]],
+    ents:[{k:'key',x:57,y:93,i:0},{k:'key',x:119,y:91,i:1},{k:'key',x:92,y:71,i:2},{k:'chest',x:136,y:69,loot:{w:'storm',g:300}},{k:'chest',x:40,y:71,loot:{g:380,pot:4,eth:3}},{k:'chest',x:88,y:9,after:1,loot:{ch:'feather',g:500}},{k:'key',x:32,y:106,i:3},{k:'key',x:144,y:106,i:4},{k:'rest',x:88,y:43},{k:'chest',x:52,y:39,loot:{g:320,pot:1}},{k:'chest',x:124,y:39,loot:{g:340,eth:1}}],
     haz:{c:'#ffe27a',r:19},
     sun:[1.25,.82,.62],sky:[.60,.50,.78],gnd:[.42,.28,.40],fog:'#f0a890',top:'#5a4aa8',liq:[0,0,0,0],lamp:[1.0,.8,.3],mote:[255,240,215],bio:GRASS,dark:.12,
     pal:{9:['#7ba864','#8ab870','#9ac67e'],11:['#b8a89c','#c6b6a8','#d2c4b6'],8:['#8a7484','#968092','#a48e9e'],0:['#8f6c78','#9c7886','#aa8694'],1:['#8f6c78','#9c7886','#aa8694']}}};
@@ -133,13 +133,13 @@ function buildArea(A){const n=N*N,t=new Uint8Array(n).fill(A.void?DEEP:ROCK),o=n
   const fill=()=>r.forEach(([x,y,w,h],k)=>each(x-w-2,y-h-2,x+w+2,y+h+2,(i,X,Y)=>{const u=(X-x)/w,v=(Y-y)/h;if(A.hall?Math.abs(u)<=1&&Math.abs(v)<=1:u*u+v*v<1+(fbm(X/4,Y/4,A.seed)-.5)*.6){t[i]=A.ice?.includes(k)&&u*u+v*v<.8?ICE:fl;room[i]=k+1}}));
   if(A.void){fill();A.links.forEach(([a,b])=>link(r[a],r[b]))}else{A.links.forEach(([a,b])=>link(r[a],r[b]));fill()}
   // a paved circle where each guardian waits
-  const br=r[A.rooms.findIndex(q=>q[2]>=12&&q[3]>=10&&q!=(A.ice&&r[1]))]||r[r.length-1];A.bx=br[0];A.by=br[1];each(br[0]-4,br[1]-4,br[0]+4,br[1]+4,(i,X,Y)=>{if(Math.hypot(X-br[0],Y-br[1])<4.2)t[i]=STONES});
+  const br=r[A.lair];A.bx=br[0];A.by=br[1];each(br[0]-4,br[1]-4,br[0]+4,br[1]+4,(i,X,Y)=>{if(Math.hypot(X-br[0],Y-br[1])<4.2)t[i]=STONES});
   each(r[0][0]-2,r[0][1]-2,r[0][0]+2,r[0][1]+2,(i,X,Y)=>{if(Math.hypot(X-r[0][0],Y-r[0][1])<2.4)t[i]=STONES});
   if(A.beam)for(const[x0,y0,x1,y1]of[[78,84,93,84],[93,75,93,84],[83,75,93,75],[83,70,83,75]])each(x0-1,y0-1,x1+1,y1+1,i=>{t[i]=fl;keep[i]=1});
   for(const[x,y,w,h]of A.pools)each(x-w-1,y-h-1,x+w+1,y+h+1,(i,X,Y)=>{const u=(X-x)/w,v=(Y-y)/h;if((A.hall?Math.abs(u)<=1&&Math.abs(v)<=1:u*u+v*v<=1.05)&&t[i]!=ROCK)t[i]=SHAL});
   const E=A.ents;E.unshift({k:'exit',x:r[0][0],y:r[0][1]+(A.rooms[0][3]-2)});for(const e of E)each(e.x-1,e.y-1,e.x+1,e.y+1,i=>{if(t[i]!=fl&&t[i]!=STONES)t[i]=fl;keep[i]=1});
   for(const p of A.pads||[])E.push({k:'pad',x:p[0],y:p[1],to:[p[2],p[3]],locked:p[4]});for(const p of A.pads||[])for(const[x,y]of[[p[0],p[1]],[p[2],p[3]]])each(x-1,y-1,x+1,y+1,i=>{if(t[i]==DEEP)t[i]=fl;keep[i]=1});
-  for(const[x,y,v,w]of A.spikes||[])for(let k=-1;k<w-1;k++)E.push({k:'spike',x:x+(v?0:k),y:y+(v?k:0),p:(x+y)%6*.43});
+  for(const[x,y,v,w]of A.spikes||[])for(let k=-1;k<w-1;k++)if(t[at(x+(v?0:k),y+(v?k:0))]!=ROCK)E.push({k:'spike',x:x+(v?0:k),y:y+(v?k:0),p:(x+y)%6*.43});
   A.spikes&&E.forEach(e=>e.k=='spike'&&(keep[at(e.x,e.y)]=1));
   // scenery and lamps along the edges
   const wall=i=>t[i]==ROCK||t[i]==DEEP,D=DECOR[A.id];A.lamps=[];
@@ -155,40 +155,45 @@ const st=()=>S.areas[area.id]||(S.areas[area.id]={f:[]});
 // Put the area's current state into the grids: opened gates, cooled lava
 function applyArea(){const A=area,s=st();tile.set(A.T);obj.set(A.O);bio.fill(A.bio);(A.bands||[]).forEach(([x0,y0,x1,y1],k)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=at(x,y);if(tile[i]==ROCK)continue;tile[i]=s.f[k]?STONES:SHAL;obj[i]=0}});
   for(let i=0;i<N*N;i++)block[i]=tile[i]<2||tile[i]==ROCK||(obj[i]&&!FLAT[obj[i]])?1:0;
-  for(const e of A.ents)if(['chest','lever','bell','prism','cap','tablet','exit'].includes(e.k)&&(!e.after||s.done))block[at(e.x,e.y)]=1;
+  for(const e of A.ents)if(['chest','lever','bell','prism','cap','tablet','exit','rest'].includes(e.k)&&(!e.after||s.done))block[at(e.x,e.y)]=1;
   if(A.beam)block[at(A.beam.x,A.beam.y)]=1;
-  A.bars=[];if(A.gate&&!s.open){const[x,y]=A.gate;for(let k=-7;k<=7;k++){const i=at(x+k,y);if(tile[i]!=ROCK&&!block[i])A.bars.push([x+k,y]);if(tile[i]!=ROCK)block[i]=1}}
+  A.bars=[];for(const g of[!s.open&&A.gate,!s.open2&&A.gate2])if(g){const[x,y]=g;for(let k=-7;k<=7;k++){const i=at(x+k,y);if(tile[i]!=ROCK&&!block[i])A.bars.push([x+k,y]);if(tile[i]!=ROCK)block[i]=1}}
   areaHeights(A);freshGround()}
-function loadArea(id){grabAll();const A=AREAS[id];if(!OW)OW=[tile,bio,obj,block,VH,SHORE].map(a=>a.slice());if(!A.T)buildArea(A);area=A;applyArea();A.woke=[1];A.t=0;A.hz=5;A.step=0;A.seq=[0,1,2,3].sort(()=>R()-.5);A.seen??=new Uint8Array(N*N);A.ents.forEach(e=>{e.glow=0;if(e.k=='prism')e.dir=st().open?[3,2,3][A.ents.filter(q=>q.k=='prism').indexOf(e)]:e.d});
-  foes=[];shots=[];zones=[];boss=null;$('boss').hidden=true;const r=A.rooms[0];Object.assign(pl,{x:r[0]*16+8,y:(r[1]-.5)*16,kx:0,ky:0,gh:null,leap:null,dash:0,ix:0,iy:0});face(0,-1);cam.x=pl.x;cam.y=pl.y;draw.jump=1;fogC=lin(A.fog);topC=lin(A.top);place='';training=null}
+function loadArea(id){grabAll();const A=AREAS[id];if(!OW)OW=[tile,bio,obj,block,VH,SHORE].map(a=>a.slice());if(!A.T)buildArea(A);area=A;applyArea();A.woke=[1];A.t=0;A.hz=5;A.step=0;A.seq=[0,1,2,3].sort(()=>R()-.5);A.seq.push(A.seq[1],A.seq[0]);A.seen??=new Uint8Array(N*N);A.ents.forEach(e=>{e.glow=0;if(e.k=='prism')e.dir=st().open?[3,2,3][A.ents.filter(q=>q.k=='prism').indexOf(e)]:e.d});
+  foes=[];shots=[];zones=[];boss=null;$('boss').hidden=true;const r=A.rooms[0],q=st().rest&&A.ents.find(e=>e.k=='rest');Object.assign(pl,{x:(q?q.x:r[0])*16+8,y:q?q.y*16+30:(r[1]-.5)*16,kx:0,ky:0,gh:null,leap:null,dash:0,ix:0,iy:0});face(0,-1);cam.x=pl.x;cam.y=pl.y;draw.jump=1;fogC=lin(A.fog);topC=lin(A.top);place='';training=null}
 function leaveArea(){if(!area)return;grabAll();const e=ENTR[area.id];area=null;[tile,bio,obj,block,VH,SHORE].forEach((a,i)=>a.set(OW[i]));freshGround();foes=[];shots=[];zones=[];boss=null;focus=null;$('boss').hidden=true;Object.assign(pl,{x:e.x*16+8,y:e.y*16+26,kx:0,ky:0,gh:null,leap:null,dash:0});face(0,1);cam.x=pl.x;cam.y=pl.y;draw.jump=1;place=''}
 async function crossOver(f,msg){busy=true;letGo();$('fade').style.opacity=1;sfx('dash');await wait(400);f();busy=false;$('fade').style.opacity=0;hud();if(msg)toast(msg);save()}
 async function enterArea(id){const A=AREAS[id],done=S.areas[id]?.done;const c=await choose({name:A.n,pic:'door'},A.text+(done?' Its guardian is gone.':` It suits level ${A.lv}, and you are level ${S.lvl}.`),['Go in','Not now']);if(c==0)await crossOver(()=>loadArea(id),done?'':'Find what lies at the end')}
 // ---------- what happens inside ----------
 const flags=()=>st().f.filter(Boolean).length;
-const areaTask=()=>{const A=area,s=st(),n=flags();if(s.done)return S.chests.includes(A.id+A.ents.findIndex(e=>e.after))?'Finished. Leave by either doorway.':'Open the guardian\u2019s chest.';if(boss)return'Defeat '+boss.d.n+'.';
-  return{under:s.open?'The way is open. Face Mother Morel.':`Wake the sleeping glowcaps: ${n} of 4.`,choir:s.open?'The gate is open. Face the Drowned Abbot.':'Read the tablet, then ring the bells in the same order.',ember:n==3?'The lava has cooled. Face Cinderjaw.':`Pull the levers to cool the lava: ${n} of 3.`,crystal:s.open?'The gate is open. Face the Prism Heart.':'Turn the prisms until the light reaches the eye by the gate.',sky:s.open?'The last wind is blowing. Face the Storm Herald.':`Find the storm keys: ${n} of 3.`}[A.id]};
+const areaTask=()=>{const A=area,s=st(),n=flags();if(s.done)return S.chests.includes(A.id+A.ents.findIndex(e=>e.after))?'Finished. Leave by either doorway.':'Open the guardian\u2019s chest.';if(boss)return'Defeat '+boss.d.n+'.';if(s.open2)return'The seal is broken. Face '+BOSSES[A.boss].n.replace(/^The /,'the ')+'.';if(s.open)return`Beat the two champions to break the seal: ${heldN()} of 2.`;
+  return{under:`Wake the sleeping glowcaps: ${n} of 6.`,choir:n<2?`Find the torn hymn pages: ${n} of 2.`:'Read the tablet, then ring the bells in the same order.',ember:`Pull the levers to cool the lava: ${n} of 4.`,crystal:n<2?`Find the lost lenses: ${n} of 2.`:'Turn the prisms until the light reaches the eye by the gate.',sky:`Find the storm keys: ${n} of 5.`}[A.id]};
+// Two champions hold a seal beyond the first gate. Beating both opens the guardian's lair
+const heldN=()=>Object.keys(st().held||{}).length;
+function holdStep(){const A=area,s=st();if(boss||pl.dead)return;for(const k in A.hold){if(s.held?.[k]||foes.some(f=>f.keep==k))continue;const[x,y,w,h]=A.rooms[k];if(Math.hypot(pl.x/16-x,pl.y/16-y)>Math.max(w,h)+6)continue;for(let q=0;q<80;q++){const e=.15+q/160,X=(x+rnd(-e,e)*w)*16,Y=(y+rnd(-e,e)*h)*16;if(!free(X,Y,8)||Math.hypot(X-pl.x,Y-pl.y)<60)continue;spawn(A.hold[k],X,Y);const f=foes[foes.length-1];crown(f);f.keep=k;break}}}
+function champDown(f){if(!area)return;const s=st();(s.held=s.held||{})[f.keep]=1;if(heldN()<Object.keys(area.hold).length){toast('One champion down. One more holds the seal');hud();save();return}s.open2=1;sfx('win');toast('The seal breaks. The guardian is waiting');if(!calm)shake=5;applyArea();hud();save()}
+async function restAt(){const s=st(),A=area,nw=!s.rest;s.rest=1;S.hp=maxHp();S.mp=maxMp();sfx('quest');parts.push({x:pl.x,y:pl.y,ring:50,t:.6,c:'#7ff0dc'});hud();save();if(nw)return tell({name:'Waystone',pic:'stone'},'You are healed. If you fall or leave, you will start again from here.');if(await choose({name:'Waystone',pic:'stone'},'You are healed.',['Stay','Leave '+A.n])==1)crossOver(leaveArea)}
 function openWay(msg){const s=st();s.open=1;sfx('win');toast(msg);if(!calm)shake=5;applyArea();hud();save()}
-function touch(e){const A=area,s=st();if(e.k=='cap'){const i=A.ents.filter(q=>q.k=='cap').indexOf(e);if(s.f[i])return;s.f[i]=1;sfx('quest');puff(e.x*16+8,e.y*16+8,24,['#4affd0','#fff'],80,40);parts.push({x:e.x*16+8,y:e.y*16+8,ring:40,t:.5,c:'#4affd0'});if(flags()==4)openWay('The roots draw back. The way is open');else{toast(`Glowcaps awake: ${flags()} of 4`);hud();save()}}
-  if(e.k=='key'){if(s.f[e.i])return;s.f[e.i]=1;sfx('coin');puff(e.x*16+8,e.y*16+8,20,['#ffe27a','#fff'],70,40);if(flags()==3)openWay('Three keys. The last wind begins to blow');else{toast(`Storm keys: ${flags()} of 3`);hud();save()}}
-  if(e.k=='lever'){if(s.f[e.i])return;s.f[e.i]=1;sfx('boom');if(flags()==3)openWay('The last of the lava turns to stone');else{toast('Somewhere, lava turns to stone');if(!calm)shake=5;applyArea();hud();save()}}
-  if(e.k=='prism'){if(s.open)return;e.dir=(e.dir+1)%4;sfx('tap');if(beamPath().hit)openWay('The eye fills with light. The gate opens')}
-  if(e.k=='bell'){if(e.glow>.35||A.play)return;e.glow=.6;chime(e.i);if(s.open)return;if(A.seq[A.step]==e.i){if(++A.step==4)openWay('The gate answers the bells')}else{A.step=0;toast('Wrong bell. Something stirs');const x=pl.x+rnd(-50,50),y=pl.y+50;for(let k=0;k<20;k++){const X=pl.x+rnd(-70,70),Y=pl.y+rnd(-60,60);if(free(X,Y,7)&&Math.hypot(X-pl.x,Y-pl.y)>35){spawn('monk',X,Y);puff(X,Y,14,['#7ff0c8','#fff'],50);break}}}}}
+function touch(e){const A=area,s=st();if(e.k=='cap'){const i=A.ents.filter(q=>q.k=='cap').indexOf(e);if(s.f[i])return;s.f[i]=1;sfx('quest');puff(e.x*16+8,e.y*16+8,24,['#4affd0','#fff'],80,40);parts.push({x:e.x*16+8,y:e.y*16+8,ring:40,t:.5,c:'#4affd0'});if(flags()==6)openWay('The roots draw back. The way is open');else{toast(`Glowcaps awake: ${flags()} of 6`);hud();save()}}
+  if(e.k=='key'){if(s.f[e.i])return;s.f[e.i]=1;sfx('coin');puff(e.x*16+8,e.y*16+8,20,['#ffe27a','#fff'],70,40);const n=flags();if(A.id=='sky'&&n==5)openWay('Five keys. A new wind begins to blow');else{toast(A.id=='sky'?`Storm keys: ${n} of 5`:A.id=='choir'?n<2?'Hymn pages: 1 of 2':'Both pages found. Now the tablet can be read':n<2?'Lenses: 1 of 2':'Both lenses found. Now the prisms will turn');hud();save()}}
+  if(e.k=='lever'){if(s.f[e.i])return;s.f[e.i]=1;sfx('boom');if(flags()==4)openWay('The last of the lava turns to stone');else{toast('Somewhere, lava turns to stone');if(!calm)shake=5;applyArea();hud();save()}}
+  if(e.k=='prism'){if(s.open)return;if(flags()<2)return toast(`The prism is empty. Lenses found: ${flags()} of 2`);e.dir=(e.dir+1)%4;sfx('tap');if(beamPath().hit)openWay('The eye fills with light. The gate opens')}
+  if(e.k=='bell'){if(e.glow>.35||A.play)return;e.glow=.6;chime(e.i);if(s.open)return;if(flags()<2)return toast('Nothing happens. Read the tablet first');if(A.seq[A.step]==e.i){if(++A.step==A.seq.length)openWay('The gate answers the bells')}else{A.step=0;toast('Wrong bell. Something stirs');const x=pl.x+rnd(-50,50),y=pl.y+50;for(let k=0;k<20;k++){const X=pl.x+rnd(-70,70),Y=pl.y+rnd(-60,60);if(free(X,Y,7)&&Math.hypot(X-pl.x,Y-pl.y)>35){spawn('monk',X,Y);puff(X,Y,14,['#7ff0c8','#fff'],50);break}}}}}
 const chime=i=>{if(opt.sfx){tone([262,330,392,523][i],0,1.4,'sine',.24);tone([524,660,784,1046][i],0,.7,'triangle',.07)}};
-async function listen(){const A=area;if(A.play)return;if(st().open){await tell({name:'The tablet',pic:'stone'},'The words have faded. The gate is already open.');return}await tell({name:'The tablet',pic:'stone'},'\u201cSing it back to us.\u201d Watch the bells, then ring them in the same order.');A.play=1;A.step=0;for(const i of A.seq){await wait(650);if(area!=A){A.play=0;return}const e=A.ents.find(e=>e.k=='bell'&&e.i==i);e.glow=.6;chime(i)}await wait(500);A.play=0}
+async function listen(){const A=area;if(A.play)return;if(st().open){await tell({name:'The tablet',pic:'stone'},'The words have faded. The gate is already open.');return}if(flags()<2){await tell({name:'The tablet',pic:'stone'},'Half the hymn is torn away. Two pages are missing, one down each side passage.');return}await tell({name:'The tablet',pic:'stone'},'\u201cSing it back to us.\u201d Watch the bells, then ring them in the same order.');A.play=1;A.step=0;for(const i of A.seq){await wait(650);if(area!=A){A.play=0;return}const e=A.ents.find(e=>e.k=='bell'&&e.i==i);e.glow=.6;chime(i)}await wait(500);A.play=0}
 // The beam: straight lines from prism to prism. Directions are 0 east, 1 south, 2 west, 3 north
 const DX=[1,0,-1,0],DY=[0,1,0,-1];
 function beamPath(){const b=area.beam,seg=[];let x=b.x,y=b.y,d=b.d,sx=x,sy=y;for(let n=0;n<90;n++){x+=DX[d];y+=DY[d];if(x==b.to[0]&&y<=b.to[1]+1){seg.push([sx,sy,x,y]);return{seg,hit:1}}const p=area.ents.find(e=>e.k=='prism'&&e.x==x&&e.y==y);if(p||area.T[at(x,y)]==ROCK){seg.push([sx,sy,x,y]);if(!p||seg.length>8)break;sx=x;sy=y;d=p.dir}}return{seg}}
 function areaFocus(t){const A=area,s=st();A.ents.forEach((e,i)=>{const x=e.x*16+8,y=e.y*16+10;if(e.k=='exit')t(x,y,'Leave '+A.n,()=>crossOver(leaveArea));if(e.k=='chest'&&(!e.after||s.done)&&!S.chests.includes(A.id+i))t(x,y,'Open chest',()=>openChest(e,A.id+i));
-    if(e.k=='cap'&&!s.f[A.ents.filter(q=>q.k=='cap').indexOf(e)])t(x,y,'Wake the glowcap',()=>touch(e));if(e.k=='lever'&&!s.f[e.i])t(x,y,'Pull the lever',()=>touch(e));if(e.k=='prism'&&!s.open)t(x,y,'Turn the prism',()=>touch(e));if(e.k=='bell')t(x,y,'Ring the bell',()=>touch(e));if(e.k=='tablet')t(x,y,'Read the tablet',listen)});
+    if(e.k=='cap'&&!s.f[A.ents.filter(q=>q.k=='cap').indexOf(e)])t(x,y,'Wake the glowcap',()=>touch(e));if(e.k=='lever'&&!s.f[e.i])t(x,y,'Pull the lever',()=>touch(e));if(e.k=='prism'&&!s.open)t(x,y,'Turn the prism',()=>touch(e));if(e.k=='bell')t(x,y,'Ring the bell',()=>touch(e));if(e.k=='tablet')t(x,y,'Read the tablet',listen);if(e.k=='rest')t(x,y,s.rest?'Rest at waystone':'Wake waystone',restAt)});
   if(s.done)t(A.bx*16+8,A.by*16+8,'Return to the isle',()=>crossOver(leaveArea))}
 const spikeUp=e=>{const q=(area.t+e.p)%2.6;return q<1.3?0:q<1.7?.18:1};
 function areaStep(dt){const A=area,s=st();A.t+=dt;for(const e of A.ents)if(e.glow>0)e.glow-=dt;
   // rooms fill with monsters the first time you come near
-  A.rooms.forEach(([x,y,w,h],k)=>{if(A.woke[k]||boss||Math.hypot(pl.x/16-x,pl.y/16-y)>Math.max(w,h)+6)return;A.woke[k]=1;if(x==A.bx&&y==A.by)return;const n=2+(w*h>60?1:0)-(s.cl?.[k]||0);let c=0;for(let q=0;q<60&&c<n;q++){const X=(x+rnd(-.7,.7)*w)*16,Y=(y+rnd(-.7,.7)*h)*16;if(!free(X,Y,8)||Math.hypot(X-pl.x,Y-pl.y)<70)continue;spawn(A.foes[(c+k)%A.foes.length],X,Y);foes[foes.length-1].room=k;c++}});
-  foes=foes.filter(f=>f.boss||dist(f,pl)<620);
-  if(!s.done&&!boss&&!pl.dead&&!pl.leap&&Math.hypot(pl.x/16-A.bx,pl.y/16-A.by)<7)raise(A.boss);
-  for(const e of A.ents){const d=Math.hypot(pl.x-e.x*16-8,pl.y-e.y*16-8);if(e.k=='spike'&&d<11&&spikeUp(e)==1&&pl.dash<=0)hurt(A.trap,null);if(e.k=='key'&&d<16)touch(e);if(e.k=='pad'&&d<11&&!pl.leap&&!pl.dead&&!boss&&(!e.locked||s.open)){pl.leap={x:pl.x,y:pl.y,X:e.to[0]*16+8,Y:e.to[1]*16+8,t:0};letGo();sfx('dash');puff(pl.x,pl.y,20,['#fff','#ffe27a'],70,40)}}
+  A.rooms.forEach(([x,y,w,h],k)=>{if(A.woke[k]||boss||Math.hypot(pl.x/16-x,pl.y/16-y)>Math.max(w,h)+6)return;A.woke[k]=1;if(x==A.bx&&y==A.by)return;const n=3+(w*h>60?1:0)-(s.cl?.[k]||0);let c=0;for(let q=0;q<60&&c<n;q++){const X=(x+rnd(-.7,.7)*w)*16,Y=(y+rnd(-.7,.7)*h)*16;if(!free(X,Y,8)||Math.hypot(X-pl.x,Y-pl.y)<70)continue;spawn(A.foes[(c+k)%A.foes.length],X,Y);foes[foes.length-1].room=k;c++}});
+  holdStep();foes=foes.filter(f=>f.boss||f.keep!=null||dist(f,pl)<620);
+  if(!s.done&&s.open2&&!boss&&!pl.dead&&!pl.leap&&Math.hypot(pl.x/16-A.bx,pl.y/16-A.by)<7)raise(A.boss);
+  for(const e of A.ents){const d=Math.hypot(pl.x-e.x*16-8,pl.y-e.y*16-8);if(e.k=='spike'&&d<11&&spikeUp(e)==1&&pl.dash<=0)hurt(A.trap,null);if(e.k=='key'&&d<16)touch(e);if(e.k=='pad'&&d<11&&!pl.leap&&!pl.dead&&!boss&&(!e.locked||(e.locked==2?s.open2:s.open))){pl.leap={x:pl.x,y:pl.y,X:e.to[0]*16+8,Y:e.to[1]*16+8,t:0};letGo();sfx('dash');puff(pl.x,pl.y,20,['#fff','#ffe27a'],70,40)}}
   if(A.haz&&foes.some(f=>f.st!='idle'&&!f.boss)&&(A.hz-=dt)<0){A.hz=rnd(2.5,4.5);zone(pl.x+rnd(-40,40),pl.y+rnd(-40,40),A.haz.r,1.1,A.trap*.8,A.haz.c)}
   for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)if(i*i+j*j<50){const x=(pl.x>>4)+i,y=(pl.y>>4)+j;if(inb(x,y))A.seen[at(x,y)]=1}
   if(place!=A.n){place=A.n;$('place').textContent=A.n;$('place').style.opacity=1;clearTimeout(step.pt);step.pt=setTimeout(()=>$('place').style.opacity=0,2200)}}
@@ -205,10 +210,11 @@ function drawArea(light,near3){const A=area,s=st(),P=(x,y)=>rawH(x*16+8,y*16+8);
     if(e.k=='cap'){const on=s.f[ci-1];put(OBM[on?'cap1':'cap0'],trs(x,y,z,0,0,0,on?1.15:.95),0,0,1);if(on)light(x,y+1,z,7,[.3,1.4,1.1])}
     if(e.k=='bell'){const g=e.glow>0?e.glow:0,q=BELLSZ[e.i];put(OBM.frame,trs(x,y,z),0,0,1);put(OBM['chime'+e.i],trs(x,y+1.62,z,0,0,g?Math.sin(clock*22)*g*.5:0,.48*q),g?.35+g*.5:0,0,1);if(g)light(x,y+1.2,z+.5,6,c3(bellCol[e.i]).map(v=>v/255*2.2))}
     if(e.k=='tablet'){put(OBM.stone1,trs(x,y,z,0,0,0,.8),0,0,1);light(x,y+1,z+.6,3.5,[.1,.7,.65])}
+    if(e.k=='rest'){put(OBM.stone1,trs(x,y,z),0,0,1);light(x,y+1,z+.6,s.rest?7:3,[.15,1,.85])}
     if(e.k=='lever'){put(OBM.base,trs(x,y,z));put(OBM.rod,trs(x,y+.25,z,0,0,s.f[e.i]?-.8:.8))}
     if(e.k=='prism'){put(OBM.plinth,trs(x,y,z));put(OBM.prism,trs(x,y,z,0,-(e.a=(e.a??e.dir*1.5708)+(((e.dir*1.5708-(e.a??0))%6.2832+9.4248)%6.2832-3.1416)*Math.min(1,draw.dt*12)),0,1.1));light(x,y+1.1,z,4,[.3,.7,1])}
     if(e.k=='key'&&!s.f[e.i]){put(OBM.key,trs(x,y+.9+Math.sin(clock*2.5)*.1,z,0,clock*2,0,1.5));light(x,y+1,z,5,[1,.8,.25])}
-    if(e.k=='pad'){const on=!e.locked||s.open;put(OBM[on?'pad':'pad0'],trs(x,y,z,0,clock));if(on&&R()<.35)parts.push({x:x*16+rnd(-9,9),y:z*16+rnd(-9,9),vx:0,vy:0,h:.2,vh:rnd(2.5,4.5),t:.6,c:R()<.5?'#fff':'#ffe27a',s:2})}
+    if(e.k=='pad'){const on=!e.locked||(e.locked==2?s.open2:s.open);put(OBM[on?'pad':'pad0'],trs(x,y,z,0,clock));if(on&&R()<.35)parts.push({x:x*16+rnd(-9,9),y:z*16+rnd(-9,9),vx:0,vy:0,h:.2,vh:rnd(2.5,4.5),t:.6,c:R()<.5?'#fff':'#ffe27a',s:2})}
     if(e.k=='spike'){put(OBM.holes,trs(x,y,z));const u=spikeUp(e);if(u)put(OBM.spikes,trs(x,y-.72+u*.74,z))}});
   for(const[x,y]of A.bars||[])put(OBM.bars,trs(x+.5,P(x,y)-.05,y+.5),0,0,1);
   if(s.done)door(A.bx,A.by);
@@ -216,4 +222,4 @@ function drawArea(light,near3){const A=area,s=st(),P=(x,y)=>rawH(x*16+8,y*16+8);
 function areaEnv(){const A=area,k=A.dark??.85;return{nt:k,b:-1,uSunD:norm([.35,.85,.4]),uSun:A.sun,uSky:A.sky===1?[.3,.3,.4]:A.sky,uGnd:A.gnd,uFog:fogC=lin(A.fog),uTop:topC=lin(A.top),uNight:A.void?.25:1}}
 function areaMap(c,big){const A=area,x=c.getContext('2d');if(big){const xs=A.rooms.map(r=>r[0]),ys=A.rooms.map(r=>r[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,z=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))+34,W=c.width,k=W/z;x.imageSmoothingEnabled=false;x.fillStyle='#0e141e';x.fillRect(0,0,W,W);x.save();x.scale(k,k);x.translate(z/2-mx,z/2-my);x.drawImage(A.map,0,0);x.fillStyle='#0e141e';for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(!A.seen[at(i,j)])x.fillRect(i-.2,j-.2,1.4,1.4);marks(x,0,0);x.fillStyle='#fff';x.beginPath();x.arc(pl.x/16,pl.y/16,1.6,0,7);x.fill();x.strokeStyle=LINE;x.lineWidth=.6;x.stroke();x.restore()}
   else{const sx=(pl.x/16|0)-23,sy=(pl.y/16|0)-23;x.fillStyle='#0e141e';x.fillRect(0,0,46,46);x.drawImage(A.map,-sx,-sy);for(let j=0;j<46;j++)for(let i=0;i<46;i++)if(!inb(i+sx,j+sy)||!A.seen[at(i+sx,j+sy)])x.fillRect(i,j,1,1);marks(x,sx,sy);for(const f of foes){x.fillStyle='#ff5a40';x.fillRect((f.x>>4)-sx,(f.y>>4)-sy,f.boss?4:2,f.boss?4:2)}x.fillStyle='#fff';x.fillRect(22,22,3,3)}
-  function marks(x,sx,sy){const s=st();let ci=0;A.ents.forEach((e,i)=>{if(e.k=='cap')ci++;if(!A.seen[at(e.x,e.y)])return;const c=e.k=='exit'?'#c89aff':e.k=='chest'&&(!e.after||s.done)&&!S.chests.includes(A.id+i)?'#f0b53c':e.k=='cap'&&!s.f[ci-1]||e.k=='lever'&&!s.f[e.i]||e.k=='key'&&!s.f[e.i]||e.k=='prism'&&!s.open||e.k=='tablet'&&!s.open?'#7ff0dc':'';if(c){x.fillStyle=c;x.fillRect(e.x-sx-1,e.y-sy-1,3,3)}});if(A.seen[at(A.bx,A.by)]){x.fillStyle=s.done?'#c89aff':'#d8432f';x.fillRect(A.bx-sx-1,A.by-sy-1,4,4)}}}
+  function marks(x,sx,sy){const s=st();let ci=0;A.ents.forEach((e,i)=>{if(e.k=='cap')ci++;if(!A.seen[at(e.x,e.y)])return;const c=e.k=='exit'?'#c89aff':e.k=='chest'&&(!e.after||s.done)&&!S.chests.includes(A.id+i)?'#f0b53c':e.k=='cap'&&!s.f[ci-1]||e.k=='lever'&&!s.f[e.i]||e.k=='key'&&!s.f[e.i]||e.k=='prism'&&!s.open||e.k=='tablet'&&!s.open||e.k=='rest'?'#7ff0dc':'';if(c){x.fillStyle=c;x.fillRect(e.x-sx-1,e.y-sy-1,3,3)}});if(A.seen[at(A.bx,A.by)]){x.fillStyle=s.done?'#c89aff':'#d8432f';x.fillRect(A.bx-sx-1,A.by-sy-1,4,4)}}}
