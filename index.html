@@ -63,6 +63,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #pad #bD{right:100px;bottom:0}#pad #bS{right:84px;bottom:74px}#pad #bP{right:4px;bottom:102px}
 #pad em{position:absolute;right:-2px;top:-4px;font:500 15px "Pixelify Sans",monospace;background:var(--ink);padding:0 6px;border-radius:9px;line-height:20px;pointer-events:none}
 #bC{position:absolute!important;right:150px!important;bottom:118px!important;width:44px!important;height:44px!important}
+#pad #bG{right:158px;bottom:50px;width:56px;height:56px}#pad #bS.surge{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #b79cff,0 0 16px 6px #b79cff}
 #cool{position:absolute;inset:0;border-radius:50%;pointer-events:none}
 #act{position:absolute;left:50%;bottom:224px;transform:translateX(-50%);white-space:nowrap}
 #stick{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:#0a262f66;border:3px solid #f6e8c366}
@@ -90,6 +91,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <button id="bA" aria-label="Attack"><svg viewBox="0 0 24 24"><path d="M20 3 9 14M20 3l-1 5-9 8-2-2 8-9zM5 13l6 6M8 16l-4 4"/></svg></button>
 <button id="bD" aria-label="Dash"><svg viewBox="0 0 24 24"><path d="M12 5l7 7-7 7M4 7l5 5-5 5"/></svg></button>
 <button id="bS" aria-label="Cast spell"><svg viewBox="0 0 24 24" id="spI"></svg><span id="cool"></span></button>
+<button id="bG" aria-label="Hold to block" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></button>
 <button id="bC" aria-label="Change spell"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14 0M19 4v5h-5M19 15a8 8 0 0 1-14 0M5 20v-5h5"/></svg></button>
 <button id="bP" aria-label="Drink potion"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-5-8V3M7 15h10"/></svg><em id="potN">0</em></button>
 </div><div id="stick" hidden><i></i></div></div>
@@ -116,7 +118,14 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .pin{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px var(--ink);font:500 14px/18px 'Pixelify Sans',monospace;text-align:center;color:var(--ink)}.pin.side{background:#5cc4ff}h3 .pin,.key .pin{margin:0 10px 0 3px;vertical-align:-2px}#body .key{margin:12px 0 0}.maprel .pin{position:absolute;transform:translate(-50%,-50%)}
 #body .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}#body .stats b{display:block;font:500 30px/1.1 "Pixelify Sans",monospace;color:var(--brass)}
 #body .maprel{position:relative;margin:6px}.maprel span{position:absolute;transform:translate(-50%,-150%);font:500 14px/1 "Pixelify Sans",monospace;text-shadow:0 1px 0 #000,1px 0 #000,-1px 0 #000,0 -1px #000;white-space:nowrap}
-#body .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 3px}#body .diff .btn{min-width:0;padding:8px 6px}#foot{padding:12px 16px 14px;background:var(--deep);text-align:center}#foot .btn{width:min(320px,100%)}
+#body .btn small{display:block;font:700 13px/1.1 'Alegreya Sans',system-ui,sans-serif}
+.tree{list-style:none;margin:14px 0 20px;padding:0}.tree li{position:relative;display:flex;gap:12px;align-items:center;padding:12px 0 12px 40px;min-height:70px}.tree li>div{flex:1}
+.tree b{display:block;font-weight:800;font-size:18px}.tree span{font-size:16px;color:#cfdcc9}.tree em{flex:none;min-width:84px;text-align:center;font:700 15px 'Alegreya Sans',system-ui,sans-serif;color:#9dbb9f}
+.tree li::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:4px;background:#1c5561}.tree li:first-child::before{top:50%}.tree li:last-child::before{bottom:50%}.tree .own::before{background:var(--c)}
+.tree li::after{content:'';position:absolute;left:3px;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--sea);box-shadow:inset 0 0 0 4px #1c5561}.tree .own::after{background:var(--c);box-shadow:0 0 0 3px var(--ink)}.tree .next::after{box-shadow:inset 0 0 0 4px var(--c)}
+.tree .own b{color:var(--c)}.tree .own em{color:var(--c)}.tree .lock b,.tree .lock span{color:#9dbb9f}
+@media(max-width:480px){#tabs button{padding:0 4px;font-size:14px}}
+#body .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 3px}#body .diff .btn{min-width:0;padding:8px 6px}@media(max-width:480px){#body .diff .btn{padding:8px 2px;font-size:15px}}#foot{padding:12px 16px 14px;background:var(--deep);text-align:center}#foot .btn{width:min(320px,100%)}
 #fade{position:fixed;inset:0;background:#050d10;opacity:0;pointer-events:none;transition:opacity .35s}
 </style>
 <div id="talk" hidden><div><canvas id="face" width="18" height="22"></canvas><div><h3 id="who"></h3><p id="say"></p></div><div id="opts"></div></div></div>

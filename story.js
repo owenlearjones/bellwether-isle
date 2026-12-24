@@ -2,6 +2,26 @@
 const WEAPONS={drift:{n:'Driftwood blade',a:5},iron:{n:'Iron sword',a:9,c:60},cut:{n:'Reaver cutlass',a:13,c:190},sun:{n:'Sun-iron sword',a:18},rime:{n:'Rimeglass blade',a:23,c:460},bell:{n:'Bellmaker\u2019s edge',a:28}};
 const ARMOURS={coat:{n:'Oilskin coat',d:1},leather:{n:'Boiled leather',d:4,c:55},mail:{n:'Ring mail',d:7,c:180},scarab:{n:'Scarab plate',d:10},wolf:{n:'Rimewolf cloak',d:13},glass:{n:'Glacier plate',d:16,c:520}};
 const CHARMS={none:{n:'No charm',t:'Nothing worn'},hare:{n:'Hare\u2019s foot',t:'Move 15% faster'},coral:{n:'Coral ring',t:'40 more health'},moon:{n:'Moon pin',t:'Spells hit 40% harder'},lamp:{n:'Tam\u2019s lantern',t:'See further at night, magic returns faster'}};
+// Skill tree. Each path is unlocked from top to bottom; c is the cost in skill points
+const PATHS={
+  blade:{n:'Blade',t:'Fast sword fighting that keeps you in the thick of it.',col:'#ff8468',p:[
+    {id:'keen',n:'Keen edge',c:1,t:'One swing in four is a critical hit, instead of one in ten.'},
+    {id:'whirl',n:'Whirlwind',c:1,t:'Every third swing spins and hits everything around you.'},
+    {id:'cut',n:'Dash cut',c:2,t:'Dash through monsters to cut them.'},
+    {id:'blood',n:'Second breath',c:2,t:'Each monster you kill restores 8% of your health.'},
+    {id:'wave',n:'Sky cutter',c:3,t:'Every swing sends out a cutting wave that hits from a distance.'}]},
+  guardian:{n:'Guardian',t:'A shield, and the patience to use it.',col:'#ffd466',p:[
+    {id:'block',n:'Shield',c:1,t:'Hold the shield button (F on a keyboard) to block 70% of damage. You move slowly while blocking.'},
+    {id:'skin',n:'Tough hide',c:1,t:'Take 15% less damage from everything.'},
+    {id:'parry',n:'Perfect block',c:2,t:'Raise your shield just before a hit lands to take no damage. It stuns the attacker, or sends a shot back.'},
+    {id:'rise',n:'Get back up',c:2,t:'A blow that would knock you out leaves you with 35% health instead. Ready again after two minutes.'},
+    {id:'quake',n:'Shockwave',c:3,t:'Your shield stores each hit it blocks. Lower it to let them out as a blast around you.'}]},
+  caster:{n:'Spellcaster',t:'Stronger spells, and the magic to keep casting.',col:'#b79cff',p:[
+    {id:'well',n:'Deep well',c:1,t:'Your magic refills almost twice as fast.'},
+    {id:'chain',n:'Chain spark',c:1,t:'Spark jumps to two more monsters nearby.'},
+    {id:'scorch',n:'Scorch',c:2,t:'Your spells set monsters alight, for 40% more damage over three seconds.'},
+    {id:'ward',n:'Magic shield',c:2,t:'A third of the damage you take uses up magic instead of health.'},
+    {id:'surge',n:'Star surge',c:3,t:'Every third spell is free and hits twice as hard. The spell button glows when it is ready.'}]}};
 const SPELLS={spark:{n:'Spark',c:8,t:'A quick bolt at the nearest foe',i:'M13 2 5 14h6l-1 8 9-13h-6z',cd:.45},thorn:{n:'Thornburst',c:16,t:'Roots erupt all around you',i:'M12 21V9M12 13 6 7M12 15l6-6M6 7V3M18 9V4M12 9l-2-5',cd:1.6},flare:{n:'Sunflare',c:20,t:'A slow fireball that explodes',i:'M12 3c4 5 6 7 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 2 2 3 4z',cd:1.4},frost:{n:'Frost ring',c:22,t:'Freezes foes near you for three seconds',i:'M12 2v20M3 7l18 10M21 7 3 17M9 4l3 3 3-3M9 20l3-3 3 3',cd:2.4}};
 const FOES={
   slime:{n:'Meadow jelly',hp:16,a:5,s:26,xp:6,g:4,ai:'hop'},crab:{n:'Rock crab',hp:22,a:7,s:30,xp:8,g:5,ai:'melee'},
