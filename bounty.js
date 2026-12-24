@@ -54,7 +54,7 @@ function bountyRows(){if(S.q.main!=4)return'';const n=S.bty.lv;return`<h3>Bounti
 const onLand=(x,y)=>inb(x>>4,y>>4)&&(area?!block[at(x>>4,y>>4)]:REACH[at(x>>4,y>>4)]);
 function bountyStep(){const o=S.bty;if(S.q.bounty!=1||o.got||boss||fight||pl.dead||Math.hypot(pl.x-o.x*16-8,pl.y-o.y*16-8)>112)return;const b=bounty(o.lv),hp=Math.round(b.hp*diff().hp),x=o.x*16+8,y=o.y*16+8;
   boss={k:b.k,d:{n:b.n,hp:b.hp,a:b.a,s:b.s,xp:Math.round(need()*.3),g:60+o.lv*8,col:b.col,call:b.call,mv:b.mv,fly:FOES[b.k]?.fly||BOSSES[b.k]?.fly},bty:1,boss:1,tr:b.tr,sc:b.sc,x,y,hp,max:hp,r:17,st:'rest',t:1.8,a:0,flip:1,col:b.col,hx:x,hy:y,kx:0,ky:0};foes=[boss];$('bossN').textContent=`${b.n}, level ${o.lv}`;$('boss').hidden=false;sfx('boom')}
-async function bountyDown(b){if(b.tale)return shadeDown(b);S.bty.got=1;$('boss').hidden=true;if(!calm)shake=9;sfx('win');S.side='bounty';toast(`${b.d.n} is beaten. Take the proof to Rook`);hud();save()}
+async function bountyDown(b){if(b.tale=='kit')return kitDown();if(b.tale)return shadeDown(b);S.bty.got=1;$('boss').hidden=true;if(!calm)shake=9;sfx('win');S.side='bounty';toast(`${b.d.n} is beaten. Take the proof to Rook`);hud();save()}
 function traits(b,dt){if(b.k=='quiet')quietPhase(b);if(onLand(b.x,b.y)){b.gx=b.x;b.gy=b.y}else if(b.st=='rest'){const x=(b.gx??b.hx)-b.x,y=(b.gy??b.hy)-b.y,q=Math.hypot(x,y)||1,v=Math.min(q,160*dt);b.x+=x/q*v;b.y+=y/q*v}
   const has=k=>b.tr.includes(k);if(b.hp<(b.lasthp??b.hp))b.calm=0;b.lasthp=b.hp;b.calm=(b.calm||0)+dt;
   if(has('burning')&&(b.bt=(b.bt??2)-dt)<0){b.bt=2.4;zone(pl.x,pl.y,18,1,b.d.a*.6,'#ff7a2a')}
