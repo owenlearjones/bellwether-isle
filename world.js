@@ -90,8 +90,8 @@ function paint(cx,cy){
   const c=cv(CH,CH),x=c.getContext('2d'),im=x.createImageData(CH,CH),d=im.data;let o=0;
   for(let py=0;py<CH;py++)for(let px=0;px<CH;px++,o+=4){
     const gx=cx*CH+px,gy=cy*CH+py,tx=gx>>4,ty=gy>>4;let t=typeAt(gx,gy);if(t==BRIDGE)t=SHAL;
-    const n=TEX[(gy&127)*128+(gx&127)]*.7+TEX[((gy>>2)+31&127)*128+((gx>>2)&127)]*.3;let col=GROUND[t][n<.42?0:n<.6?1:2],m=.96+n*.1;
-    if(t==ROCK){const sn=tx>=0&&tx<N&&ty>=0&&ty<N&&bio[ty*N+tx]==SNOW;if(sn&&n>.36)col=[226,236,242];m*=.9+TEX[((gx*3)&127)*128+((gy*3)&127)]*.2}
+    const n=TEX[(gy&127)*128+(gx&127)]*.7+TEX[((gy>>2)+31&127)*128+((gx>>2)&127)]*.3;let col=(area?.pal[t]||GROUND[t])[n<.42?0:n<.6?1:2],m=.96+n*.1;
+    if(t==ROCK){const sn=!area&&tx>=0&&tx<N&&ty>=0&&ty<N&&bio[ty*N+tx]==SNOW;if(sn&&n>.36)col=[226,236,242];m*=.9+TEX[((gx*3)&127)*128+((gy*3)&127)]*.2}
     else if(t==STONES){const row=gy>>3,ox=gx+(row&1)*6;m=(gy&7)==0||ox%12==0?.74:.93+hash(ox/12|0,row,2)*.14}
     else if(t==DESERT){const s=Math.sin((gy+Math.sin(gx/19)*7)/5);if(s>.8)m*=1.05;else if(s<-.85)m*=.95}
     else if(t==ROAD){if(hash(gx>>1,gy>>1,4)>.97)m*=.84}

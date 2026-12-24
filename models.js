@@ -45,7 +45,7 @@ const OBM={stone0:stoneT(0),stone1:stoneT(1),
 const bellT=(a,b)=>{const t=T();const pf=[[.16,0],[.42,-.1],[.56,-.35],[.62,-.8],[.72,-1.15],[.92,-1.4]];for(let i=0;i<5;i++){const[r0,y0]=pf[i],[r1,y1]=pf[i+1];t.add(Cyl(r0/r1,16),i%2?a:b,0,y1,0,r1,y0-y1,r1)}return t.add(Tor(.09,16,6),b,0,-1.36,0,.9).add(S1,b,0,.06,0,.16)};OBM.bell0=bellT('#6f9280','#86a894').add(B,LINE,.5,-1.05,.42,.05,.7,.05,{rz:.35});OBM.bell1=bellT('#e8ac38','#ffd466').add(S1,'#e0a83a',0,-1.45,0,.26);
 for(const k in OBM)OBM[k]=mesh(OBM[k]);
 // ---- people ----
-const SWT={drift:['#c9a676','#8c6844'],iron:['#dfe6ec','#8c97a4'],cut:['#f0e8d4','#c49a4a'],sun:['#ffd460','#e08a2a',1],rime:['#bfeaff','#6fb4e0',1],bell:['#ffe88a','#46b8a8',1]},SWM={};
+const SWT={drift:['#c9a676','#8c6844'],iron:['#dfe6ec','#8c97a4'],cut:['#f0e8d4','#c49a4a'],sun:['#ffd460','#e08a2a',1],rime:['#bfeaff','#6fb4e0',1],bell:['#ffe88a','#46b8a8',1],cinder:['#ff8a3a','#4a2a26',1],storm:['#fff2a0','#6a6ad8',1]},SWM={};
 for(const k in SWT){const[a,b,g]=SWT[k];SWM[k]=T().add(C8,'#6b3a20',0,-.02,0,.035,.2,.035).add(B,b,0,-.05,0,.26,.055,.09).add(B,a,0,-.44,0,k=='cut'?.15:.115,.74,.04,{glow:g?.5:0}).add(Cyl(0,4,1),a,0,-.81,0,.08,.14,.03,{rx:3.1416,glow:g?.5:0}).add(S1,'#e0a83a',0,.2,0,.045).mesh()}
 function person(o){const{skin='#eebd92',hair='#5a3420',top='#3b6ea5',topD='#29507c',leg='#4a3b45',cape,hat,scarf,beard,apron,long}=o;
   const body=T().add(Cyl(.62,10),top,0,0,0,.255,.46,.22).add(Tor(.16,12,5),'#5a3a28',0,.12,0,.225,.2,.195).add(B,'#f0c04a',.24,.12,0,.05,.08,.09);if(apron)body.add(Ico(1),apron,.12,.16,0,.13,.24,.17);if(scarf)body.add(Tor(.4,12,6),scarf,0,.46,0,.155,.17,.155).add(B,scarf,-.2,.34,.1,.06,.28,.12,{rz:.3});
