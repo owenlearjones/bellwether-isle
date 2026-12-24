@@ -12,14 +12,14 @@ Object.assign(CHARMS,{
   feather:{n:'Storm feather',t:'Dash twice as often'}});
 Object.assign(FOES,{
   shroom:{n:'Spore cap',hp:42,a:11,s:30,xp:19,g:9,ai:'hop'},
-  monk:{n:'Drowned monk',hp:60,a:15,s:34,xp:27,g:13,ai:'spit',fly:1,pc:'#7ff0c8'},
+  monk:{n:'Drowned monk',hp:56,a:10,s:34,xp:27,g:13,ai:'spit',fly:1,pc:'#7ff0c8'},
   imp:{n:'Cinder imp',hp:84,a:20,s:50,xp:38,g:17,ai:'lunge'},
-  shard:{n:'Shardling',hp:118,a:25,s:46,xp:55,g:22,ai:'melee'},
+  shard:{n:'Shardling',hp:124,a:30,s:58,xp:55,g:22,ai:'melee'},
   gale:{n:'Gale hawk',hp:128,a:29,s:62,xp:70,g:26,ai:'lunge',fly:1}});
 Object.assign(BOSSES,{
   morel:{n:'Mother Morel',hp:640,a:13,s:26,xp:190,g:130,col:'#d58cff',call:'shroom',mv:['wave','call','roots','ring']},
-  abbot:{n:'The Drowned Abbot',hp:980,a:18,s:36,xp:300,g:190,col:'#7ff0c8',call:'monk',mv:['spiral','cross','call','blink']},
-  cinder:{n:'Cinderjaw',hp:1450,a:24,s:42,xp:460,g:260,col:'#ff8a3a',call:'imp',mv:['charge','rain','wave','fan']},
+  abbot:{n:'The Drowned Abbot',hp:900,a:14,s:36,xp:300,g:190,col:'#7ff0c8',call:'monk',mv:['spiral','cross','call','blink']},
+  cinder:{n:'Cinderjaw',hp:1450,a:22,s:42,xp:460,g:260,col:'#ff8a3a',call:'imp',mv:['charge','rain','wave','fan']},
   heart:{n:'The Prism Heart',hp:2050,a:29,s:34,xp:700,g:380,col:'#8fe8ff',call:'shard',fly:1,mv:['ring','cross','spiral','rain','call']},
   herald:{n:'The Storm Herald',hp:2900,a:33,s:54,xp:1000,g:560,col:'#ffe27a',call:'gale',fly:1,mv:['dive','cross','fan','rain','charge','wave']}});
 // ---------- the areas ----------

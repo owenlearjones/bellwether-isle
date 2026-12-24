@@ -8,7 +8,7 @@ const PATHS={
     {id:'keen',n:'Keen edge',c:1,t:'One swing in four is a critical hit, instead of one in ten.'},
     {id:'whirl',n:'Whirlwind',c:1,t:'Every third swing spins and hits everything around you.'},
     {id:'cut',n:'Dash cut',c:2,t:'Dash through monsters to cut them.'},
-    {id:'blood',n:'Second breath',c:2,t:'Each monster you kill restores 8% of your health.'},
+    {id:'blood',n:'Second breath',c:2,t:'Each monster you kill restores 5% of your health.'},
     {id:'wave',n:'Sky cutter',c:3,t:'Every swing sends out a cutting wave that hits from a distance.'}]},
   guardian:{n:'Guardian',t:'A shield, and the patience to use it.',col:'#ffd466',p:[
     {id:'block',n:'Shield',c:1,t:'Hold the shield button (F on a keyboard) to block 70% of damage. You move slowly while blocking.'},
@@ -27,14 +27,14 @@ const FOES={
   slime:{n:'Meadow jelly',hp:16,a:5,s:26,xp:6,g:4,ai:'hop'},crab:{n:'Rock crab',hp:22,a:7,s:30,xp:8,g:5,ai:'melee'},
   wolf:{n:'Grey wolf',hp:38,a:10,s:52,xp:15,g:7,ai:'lunge'},toad:{n:'Bog toad',hp:52,a:13,s:28,xp:21,g:10,ai:'spit',pc:'#a3d05a'},
   wisp:{n:'Marsh wisp',hp:34,a:12,s:38,xp:19,g:11,ai:'spit',fly:1,pc:'#a8d8ff'},scorp:{n:'Dune scorpion',hp:78,a:18,s:42,xp:32,g:15,ai:'lunge'},
-  bones:{n:'Barrow guard',hp:70,a:16,s:36,xp:30,g:18,ai:'melee'},rime:{n:'Rimewolf',hp:104,a:23,s:58,xp:46,g:18,ai:'lunge'},golem:{n:'Ice golem',hp:190,a:29,s:24,xp:74,g:34,ai:'melee',big:1},
+  bones:{n:'Barrow guard',hp:84,a:20,s:44,xp:30,g:18,ai:'melee'},rime:{n:'Rimewolf',hp:104,a:23,s:58,xp:46,g:18,ai:'lunge'},golem:{n:'Ice golem',hp:190,a:29,s:24,xp:74,g:34,ai:'melee',big:1},
 };
 const SPAWN={[BEACH]:['crab'],[GRASS]:['slime','slime','crab'],[WOOD]:['wolf','wolf','slime'],[MARSH]:['toad','wisp'],[DESERT]:['scorp','scorp','bones'],[SNOW]:['rime','rime','golem']};
 const BOSSES={
   stag:{n:'The Mossback Stag',hp:420,a:15,s:40,xp:170,g:120,sp:'thorn',col:'#93b860'},
   scarab:{n:'Old Glasswing',hp:820,a:22,s:44,xp:330,g:220,sp:'flare',col:'#f0c04a'},
   owl:{n:'The Pale Owl',hp:1250,a:29,s:50,xp:520,g:320,sp:'frost',col:'#d6f2fc'},
-  king:{n:'The Fog King',hp:2300,a:34,s:46,xp:1200,g:800,col:'#a4b4c8'},
+  king:{n:'The Fog King',hp:3500,a:38,s:46,xp:1200,g:800,col:'#a4b4c8'},
 };
 const QUESTS={
   main:{n:'The three tongues',d:()=>S.q.main==1?`${tongues()} of 3 tongues. Next: ${!S.dead.stag?'the stag, west (level 5)':!S.dead.scarab?'the beetle, south-east (level 8)':'the owl, north-west (level 11)'}.`:S.q.main==2?'Hang the tongues in the Great Bell and ring it.':S.q.main==3?'Put the Fog King to rest at the Great Bell.':'The bell rings again over the isle.',end:4},
@@ -56,13 +56,13 @@ const PEOPLE=[
     if(!S.q.main){await tell(p,'You\u2019re up. Good. Look out past the harbour. See that white line? That\u2019s fog, and it is closer than yesterday.');
       await tell(p,'Our Great Bell kept it asleep for three hundred years. Last night the bell broke, and its three tongues were carried off by the old keepers: a stag, a beetle and an owl.');
       if(await choose(p,'I\u2019m too old to walk the isle. Will you bring them back?',['I will','What\u2019s in it for me?'])==1)await tell(p,'Not drowning, mostly. And this.');
-      S.q.main=1;S.pot+=2;S.spells.push('spark');S.spell='spark';sfx('quest');hud();await tell(p,'Here: two potions and a word of power. Say it and it sparks. The stag is nearest, in the western forest. The beetle sits in the eastern desert. Leave the owl for last.');toast('Learned Spark');save();return}
+      S.q.main=1;gain('pot',2);S.spells.push('spark');S.spell='spark';sfx('quest');hud();await tell(p,'Here: two potions and a word of power. Say it and it sparks. The stag is nearest, in the western forest. The beetle sits in the eastern desert. Leave the owl for last.');toast('Learned Spark');save();return}
     if(S.q.main==1)return tell(p,tongues()?`That\u2019s ${tongues()} safe. I can almost hear it. Each tongue teaches you something when you lift it, so use it.`:'West for the stag, in the Antler Court. Grow a little stronger first. The jellies in the meadow won\u2019t mind. Well, they will.');
     if(S.q.main==2)return tell(p,'All three. Take the north road up to the Great Bell and ring it. Something in that fog will hear you, so go ready.');
     if(S.q.main==3)return tell(p,'He\u2019s awake, and he\u2019s at the bell. Finish it.');
     return tell(p,'Listen to that. Three hundred more years, I should think. The isle is yours to wander.')}},
   {id:'bess',name:'Bess, trader',at:'salt',dx:-4,dy:1,shop:['pot','eth','iron','leather'],async talk(p){
-    if(S.q.crab==1&&QUESTS.crab.goal()){await tell(p,'Five! They\u2019re still pinching. Supper is on me tonight, and so is this.');S.pot+=2;return finish('crab',40,45)}
+    if(S.q.crab==1&&QUESTS.crab.goal()){await tell(p,'Five! They\u2019re still pinching. Supper is on me tonight, and so is this.');gain('pot',2);return finish('crab',40,45)}
     const o=['Trade',S.q.crab?null:'Any work going?','Goodbye'].filter(Boolean),c=o[await choose(p,S.q.crab==1?'No crabs, no supper. The beach is south of here, love.':'Everything on the table is for sale. The table too.',o)];
     if(c=='Trade')shop(p);if(c=='Any work going?')await offer(p,'crab','The beach is crawling with rock crabs and my pot is empty. Bring down five?','Go for the back of the shell. Fronts bite.')}},
   {id:'tam',name:'Tam, fisherman',at:'salt',dx:4,dy:2,async talk(p){

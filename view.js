@@ -27,8 +27,8 @@ function heroModel(dt){const x=pl.x/16,z=pl.y/16,y=ease(pl,heightAt(pl.x,pl.y),d
   else if(pl.block)o={...o,lean:-.12,armL:[0,.5,1.3]};else if(pl.dash>0)o={...o,lean:-.65,armR:[0,0,-1.2]};else if(pl.run)o={...o,lean:-.26,sword:[0,0,.9]};else if(pl.scd>pl.smax-.25&&pl.scd>0)o={...o,armR:[0,0,1.7],sword:[0,0,-1.4]};
   if(pl.dead)o.lean=1.5;if(pl.inv>0&&pl.flash<0&&pl.dash<=0&&(clock*16|0)%2)return;pose(LOOKS.hero,walkPose(pl.walk,run*(pl.run?1.45:1),o),trs(x,y+(pl.dead?.2:0),z,0,-pl.fa,0,LOOKS.hero.s),pl.flash>0?1:0,0,{sword:[SWM[S.weapon],0,-.31,0,'armR'],...(has('block')?{shield:pl.block?[SHIELD,.36,.24,-.06,'body']:[SHIELD,-.24,.24,0,'body']}:{})})}
 function foeModel(f,dt){if(f.hide&&(!f.z||f.z>66))return;const R=rig(f.k),x=f.x/16,z=f.y/16,mv=Math.hypot(f.x-(f.lx??f.x),f.y-(f.ly??f.y))/(dt||.016);f.lx=f.x;f.ly=f.y;f.run=(f.run||0)+((mv>6?1:0)-(f.run||0))*Math.min(1,dt*10);const w=f.st=='wind'||f.boss&&f.st=='charge'&&!f.n;
-  let a=f.st=='idle'?(f.wx||f.wy?Math.atan2(f.wy,f.wx):f.fa??0):f.st=='wind'||f.st=='hit'||f.st=='charge'?Math.atan2(f.ay,f.ax):Math.atan2(pl.y-f.y,pl.x-f.x);turn(f,a,dt,9);const y=ease(f,heightAt(f.x,f.y),dt)+(f.z||0)/16+(f.d.fly?.15+Math.sin(f.a*3)*.12:0);
-  pose(R,R.pose(f,f.a,f.run,w||f.d.mv&&['wave','call','rain','cross','fan','ring'].includes(f.st)),trs(x,y,z,0,-f.fa,0,R.s),f.flash>0?.85:w&&(clock*12|0)%2?.35:0,f.ice>0?.7:0)}
+  let a=f.st=='idle'?(f.wx||f.wy?Math.atan2(f.wy,f.wx):f.fa??0):f.st=='wind'||f.st=='hit'||f.st=='charge'?Math.atan2(f.ay,f.ax):Math.atan2(pl.y-f.y,pl.x-f.x);if(f.k=='warden'&&f.face!=null&&f.st!='idle')a=f.face;turn(f,a,dt,f.k=='warden'?20:9);const y=ease(f,heightAt(f.x,f.y),dt)+(f.z||0)/16+(f.d.fly?.15+Math.sin(f.a*3)*.12:0);
+  pose(R,R.pose(f,f.a,f.run,w||f.d.mv&&['wave','call','rain','cross','fan','ring'].includes(f.st)),trs(x,y,z,0,-f.fa,0,R.s*(f.elite?1.3:1)),f.flash>0||f.fuse>.9&&(clock*14|0)%2?.85:w&&(clock*12|0)%2?.35:0,f.ice>0?.7:0)}
 const QMARK=p=>{for(const q in QUESTS)if(QUESTS[q].who==p.id){if(S.q[q]==1&&QUESTS[q].goal())return 'mark2';if(!S.q[q]&&q!='letter')return 'mark2'}return p.id=='maud'&&!S.q.main?'mark':p.id=='odo'&&!S.q.letter?'mark2':''};
 // ---- frame ----
 const lerp3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),lin=h=>rgb(h).map(v=>Math.pow(v/255,2.2));
@@ -70,7 +70,7 @@ function draw(){const dt=draw.dt,title=mode=='title';if(title)orbit.yaw=clock*.0
   const ty=Math.tan(fov/2),sc=(i,k)=>[Vw[i]*k,Vw[4+i]*k,Vw[8+i]*k];gl.useProgram(SKY.p);gl.depthFunc(gl.LEQUAL);set(SKY,{uX:sc(0,ty*view.asp),uY:sc(1,ty),uZ:sc(2,1),...E});gl.bindVertexArray(QUAD.vao);gl.drawArrays(gl.TRIANGLES,0,6);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);if(!area?.void){gl.useProgram(WAT.p);gl.bindTexture(gl.TEXTURE_2D,shoreT);set(WAT,{uLiq:area?area.liq:[0,0,0,0],uVP:VP,uC:[cx,0,cz],uT:clock,uN:N,uEye:eye,uFogR:fogR,...E});gl.drawArrays(gl.TRIANGLES,0,6)}
   gl.depthMask(false);gl.disable(gl.DEPTH_TEST);for(const z of zones)decal(0,trs(z.x/16,heightAt(z.x,z.y)+.05,z.y/16,0,0,0,z.r/16),[.93,.2,.14,1],1-z.t/z.m);
-  for(const f of foes)if(f.boss&&f.st=='charge'&&!f.n){const a=Math.atan2(f.ay,f.ax);decal(4,trs((f.x+f.ax*75)/16,heightAt(f.x,f.y)+.05,(f.y+f.ay*75)/16,0,-a,0,4.7,1,.75),[.93,.2,.14,.8])}
+  foeMarks();for(const f of foes)if(f.boss&&f.st=='charge'&&!f.n){const a=Math.atan2(f.ay,f.ax);decal(4,trs((f.x+f.ax*75)/16,heightAt(f.x,f.y)+.05,(f.y+f.ay*75)/16,0,-a,0,4.7,1,.75),[.93,.2,.14,.8])}
   if(!title&&!boss&&!busy&&!area)trail();
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
   // characters and objects
@@ -93,7 +93,7 @@ function sparks(dt,E,cx,cy,cz){const b=PB.b;b.n=0;const p1=(x,y,z,s,c,a,o=0)=>{i
     const X=cx-15+(((x-cx)%30)+30)%30,Z=cz-15+(((z-cz)%30)+30)%30;p1(X,y+cy-.7,Z,s,c,al)}}
   if(!b.n)return;gl.useProgram(PAR.p);gl.uniformMatrix4fv(PAR.u.uVP,false,VP);gl.uniform1f(PAR.u.uH,GLC.height/(2*Math.tan((view.asp<1?1.02:.8)/2))*2);gl.bindVertexArray(PB.m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,PB.m.buf);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(b.b,0,b.n*20),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,b.n)}
 function overlay(dt){const g=O2,d=view.d;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,innerWidth,innerHeight);if(mode!='play')return;
-  for(const f of foes){if(f.boss||f.hp>=f.max)continue;const p=proj(f.x/16,(f.gh||0)+MHGT[f.k]+.15,f.y/16);if(!p)continue;const w=46;g.fillStyle=LINE;g.fillRect(p[0]-w/2-2,p[1]-2,w+4,9);g.fillStyle='#e8503a';g.fillRect(p[0]-w/2,p[1],w*clamp(f.hp/f.max,0,1),5)}
+  for(const f of foes){if(f.boss||f.hide||f.hp>=f.max&&!f.elite)continue;const p=proj(f.x/16,(f.gh||0)+MHGT[f.k]+.15,f.y/16);if(!p)continue;const w=46;g.fillStyle=LINE;g.fillRect(p[0]-w/2-2,p[1]-2,w+4,9);g.fillStyle=f.elite?'#ffb020':'#e8503a';g.fillRect(p[0]-w/2,p[1],w*clamp(f.hp/f.max,0,1),5)}
   g.textAlign='center';g.lineJoin='round';g.strokeStyle=LINE;for(let i=0;i<texts.length;i++){const t=texts[i];t.l-=dt;t.h+=dt*1.4;if(t.l<0){texts.splice(i--,1);continue}const p=proj(t.x/16,(t.y0??=heightAt(t.x,t.y))+t.h,t.y/16);if(!p)continue;const s=t.s*2.5*(t.l>.7?1+(t.l-.7)*4:1);g.font=`700 ${s}px "Pixelify Sans",monospace`;g.lineWidth=6;g.globalAlpha=Math.min(1,t.l*4);g.strokeText(t.t,p[0],p[1]);g.fillStyle=t.c;g.fillText(t.t,p[0],p[1])}g.globalAlpha=1}
 // ---- faces for the talk box, drawn with the same models ----
 function portrait(p,c){const w=c.width=144,h=c.height=176,keep=VP;DL=[];const tg=[0,p.pic=='bell'?-.6:p.pic?1:1.12,0],R=LOOKS[p.id];if(p.pic=='tongue')put(OBM.tongue,trs(0,.3,0,0,0,.15));else if(p.pic=='door'){put(OBM.door,trs(0,.1,0));put(OBM.swirl,trs(0,1.05,0,0,0,.4))}else if(p.pic=='stone')put(OBM.stone1,trs(0,0,0));else if(p.pic)put(OBM[S.q.main>2?'bell1':'bell0'],trs(0,.1,0));else pose(R,walkPose(0,0),trs(0,0,0,0,-1.25,0,R.s),0,0);
