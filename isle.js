@@ -69,7 +69,9 @@ function newPlus(){if(!storyDone()||area||boss)return toast('Finish what you are
   const n={...fresh(),...keep,jk,ng:(o.ng|0)+1,bty:{lv:o.bty.lv},it:{bramble:o.it.bramble},q:{...(o.q.kit?{kit:o.q.kit}:{}),...(o.it.bramble?{mount:9}:{})},hp:1e5,mp:1e5};closePanel();load(n);S.hp=maxHp();S.mp=maxMp();S.jk=jk;save();sfx('bell');bigText('New Game Plus');toast('The story begins again. Find Maud');hud();askHero(1)}
 // Every monster is raised to suit a hero who has already finished once. LV gives the level each one suited the first time
 const lvOf=(k,big=BOSSES[k])=>{const l=LV[k]||1;return S.ng?Math.round((big?17:15)+l*.35+(S.ng-1)*4):l};
-function plusUp(d,k,big){if(!S.ng)return d;const l=LV[k]||1,n=lvOf(k,big),p=big?1.8:1.12,r=(n/l)**p;return{...d,hp:d.hp*(big?r:Math.max(r,(8+n*6.6)/(8+l*6.6))),a:d.a*(big?(3+n*2.5)/(3+l*2.5):(4+n*1.9)/(4+l*1.9)),xp:d.xp*(big?r:(2+n*4.3)/(2+l*4.3)),g:d.g*(2+n)/(2+l)}}
+function plusUp(d,k,big){if(!S.ng)return d;const l=LV[k]||1,n=lvOf(k,big),p=big?1.8:1.12,r=(n/l)**p;return{...d,hp:d.hp*(big?r:Math.max(r,(8+n*6.6)/(8+l*6.6))),a:d.a*(big?(3+n*2.5)/(3+l*2.5):(4+n*1.9)/(4+l*1.9)),xp:Math.round(d.xp*(big?r:(2+n*4.3)/(2+l*4.3))),g:d.g*(2+n)/(2+l)}}
+// The level a side quest suits, shown under the talk button until the quest is ready to hand in
+function questLv(id){if(taleWho()==id||askOf(id))return 0;const q=Object.keys(HINTS).find(q=>HINTS[q][0]==id&&S.q[q]!=9&&!(S.q[q]==1&&QUESTS[q].goal()));if(!q)return 0;const l=q=='kit'?[3,3,3,8,11][S.kit.s]||11:HINTS[q][2];return S.ng?Math.round(15+l*.35+(S.ng-1)*4):l}
 const trapOf=A=>A.trap*(S.ng?1+.8*Math.max(0,1-A.lv/20)+.2*S.ng:1),lvA=A=>S.ng?lvOf(A.boss):A.lv,noLv=t=>S.ng?t.replace(/ Good from level \d+\.?/g,'').replace(/ \(level \d+\)/g,''):t;
 {const d=QUESTS.main.d;QUESTS.main.d=()=>noLv(d());const k=QUESTS.kit.d;QUESTS.kit.d=()=>noLv(k())}
 function isleLoad(){const obj=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};S.ch=obj(S.ch);S.jk=obj(S.jk);S.ng=Math.max(0,S.ng|0);S.jr=clamp(S.jr|0,0,JGIFT.length);for(const k in DECIDE)if(S.ch[k]&&!DECIDE[k].keys.includes(S.ch[k]))delete S.ch[k];for(const p of PEOPLE)p.asked='';kitLoad();isleBuild();isleTick.t=4}

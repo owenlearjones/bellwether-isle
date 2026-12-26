@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #bI{position:absolute!important;right:58px!important;bottom:150px!important;width:44px!important;height:44px!important}
 #pad #bR{right:172px;bottom:0;width:48px;height:48px}#pad #bR.riding{background:#4f8a3a}#body .jr{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}#body .jr>div{display:flex;gap:12px;align-items:flex-start;background:#0a262f;padding:8px}#body .jr canvas,#body .jr i{flex:none;width:72px;height:88px;background:#123c46;display:grid;place-items:center;font:500 34px 'Pixelify Sans',monospace;color:#5f8a90}#body .jr>div>div{flex:1}#body .jr b{display:block;font-weight:800;font-size:18px}#body .jr span{font-size:16px;color:#cfdcc9}#body .jr em{display:block;font-style:normal;color:var(--brass)}#body .jr .no b{color:#9db8b6}#pad #bG{right:158px;bottom:50px;width:56px;height:56px}#pad #bS.surge{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #b79cff,0 0 16px 6px #b79cff}
 #cool,#cool2{position:absolute;inset:0;border-radius:50%;pointer-events:none}
-#act{position:absolute;left:50%;bottom:224px;transform:translateX(-50%);white-space:nowrap}
+#act{position:absolute;left:50%;bottom:224px;transform:translateX(-50%);white-space:nowrap}#act:not([data-lv=''])::after{content:attr(data-lv);position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);padding:2px 9px 3px;background:#0a262fd9;color:#7fd0ff;font:700 15px/1.25 "Alegreya Sans",system-ui,sans-serif}#act.low::after{color:#ffb46a}
 #stick{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:#0a262f66;border:3px solid #f6e8c366}
 #dist,#dist2,#dist3{display:block;color:var(--brass);font-size:14px}#dist2{color:#7fd0ff}#track b{font-weight:500}#dist3,#track3 b{color:#a5ec84!important}#track>div{position:relative;padding:5px 32px 6px 8px;background:#0a262fb3}
 #hud .x{position:absolute;right:0;top:0;width:44px;height:44px}.x::before,.x::after{content:'';position:absolute;right:7px;top:14px;width:14px;height:3px;background:var(--parch);transform:rotate(45deg);box-shadow:0 0 0 1px #0006}.x::after{transform:rotate(-45deg)}.x:hover::before,.x:hover::after{background:var(--brass)}#coachT{display:block;padding-right:18px}#coach .x::before,#coach .x::after{background:var(--ink);box-shadow:none}
@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #stick.run i{background:var(--brass)}
 #stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--parch);opacity:.85}
 @media(min-width:900px){#act{bottom:60px}#boss{top:20px}}
-@media(max-height:480px){#coach{top:170px}#menuB{top:112px}#boss{top:14px;width:36vw}#act{bottom:20px}}
+@media(max-height:480px){#coach{top:170px}#menuB{top:112px}#boss{top:14px;width:36vw}#act{bottom:46px}}
 </style>
 <div id="hud" hidden>
 <div id="stat"><div class="row px"><span id="lv"></span><span id="gold"></span></div><div class="bar hp"><i id="hp"></i></div><div class="bar mp"><i id="mp"></i></div><div class="bar xp"><i id="xp"></i></div></div>

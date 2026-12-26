@@ -24,7 +24,7 @@ const pcs=(...a)=>r=>a[r-1],HEROES={
       {id:'quake',n:'Shockwave',t:r=>`Your shield stores each hit it blocks. Lower it to let them out as a ${pcs('blast','bigger blast','huge blast')(r)}.`,say:'The fog is gone from the harbour. I looked at the wall. It held after all, more or less.'}]},
   ivy:{n:'Ivy',role:'The Hunter',noun:'bow',far:165,col:'#8fe06a',pw:.69,cd:1.4,hp:.9,mg:1,sp:1.06,like:'Fights from far away, with a bow and traps. Keep moving.',
     bio:'Ivy grew up in Mosswood and can track anything, except the brother who walked into the fog and did not leave footprints.',
-    ab:[{id:'snare',n:'Snare',cd:10,i:'M12 3v4M12 17v4M3 12h4M17 12h4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM6 6l2 2M18 18l-2-2M18 6l-2 2M6 18l2-2',t:r=>`Leave a trap on the ground. It hurts monsters and holds them still for ${pcs('2','2.6','3.2')(r)} seconds. Bosses break out sooner.`},
+    ab:[{id:'snare',n:'Snare',cd:10,i:'M3 7.5a9 5.5 0 0 1 18 0l-3 3.5-3-3.5-3 3.5-3-3.5-3 3.5zM3 16.5a9 5.5 0 0 0 18 0l-3-3.5-3 3.5-3-3.5-3 3.5-3-3.5z',t:r=>`Leave a trap on the ground. It hurts monsters and holds them still for ${pcs('2','2.6','3.2')(r)} seconds. Bosses break out sooner.`},
       {id:'pierce',n:'Straight through',t:r=>`Arrows go through ${pcs('one monster','two monsters','three monsters')(r)} and hit the next.`,say:'Line them up, breathe out, let go. My brother taught me that.'},
       {id:'split',n:'Fan of arrows',t:r=>`Every third shot is ${pcs('three','four','five')(r)} arrows at once.`,say:'The stag had an old arrow in its shoulder. One of ours. So he came this way.'},
       {id:'roll',n:'Quick draw',t:r=>`Your first shot after a dash hits ${pcs(60,100,140)(r)}% harder.`,say:'There were footprints in the sand by the vault. They just stop. I am not finished looking.'},
@@ -46,7 +46,7 @@ const by=(id,...v)=>v[rk(id)-1];
 // How many abilities the story has earned so far
 const ABWHEN=['','at level 3','when you beat your first keeper','when you beat your second keeper','when you beat your third keeper','when you ring the Great Bell'];
 const abDue=()=>S.ng?6:Math.max(S.q.main>=4?6:0,1+(S.lvl>=3?1:0)+(S.lvl>=3?['stag','scarab','owl'].filter(k=>S.dead[k]).length:0));
-function heroLoad(){const obj=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};if(!HEROES[S.who])S.who='';S.ab=obj(S.ab);for(const k in S.ab)S.ab[k]=clamp(S.ab[k]|0,0,2);S.abn=clamp(S.abn|0,0,6);if(S.who&&!S.abn)S.abn=1;Object.assign(pl,{gale:0,sig:0,rolled:0,mkf:null,mk:0,shot:0});snares=[];stars=[]}
+function heroLoad(){const obj=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};if(!HEROES[S.who])S.who='';S.ab=obj(S.ab);for(const k in S.ab)S.ab[k]=clamp(S.ab[k]|0,0,2);S.abn=clamp(S.abn|0,0,6);if(S.who&&!S.abn)S.abn=1;Object.assign(pl,{gale:0,sig:0,rolled:0,mkf:null,mk:0,shot:0});snares=[];stars=[];shut=[]}
 // Points that older saves put into the skill paths
 const OLDCOST={keen:1,whirl:1,cut:2,blood:2,wave:3,block:1,skin:1,parry:2,rise:2,quake:3,well:1,chain:1,scorch:2,ward:2,surge:3};
 const abSpent=()=>Object.values(S.ab).reduce((a,n)=>a+(n>0?2:0)+(n>1?3:0),0);
@@ -69,7 +69,15 @@ function landHit(f,mult,kb){const eye=S.charm=='eye',crit=R()<(by('keen',.22,.29
 function shootWeapon(){pl.hitDone=1;const h=hr(),f=nearest(h.far),bow=S.who=='ivy',end=pl.combo==2;if(f)face(f.x-pl.x,f.y-pl.y);const a=Math.atan2(pl.fy,pl.fx),n=end&&bow&&has('split')?by('split',3,4,5):1,v=bow?300:230;let m=(end?1.35:1)*(n>1?.75:1);if(pl.rolled&&has('roll')){m*=by('roll',1.6,2,2.4);say(pl.x,pl.y,'Quick draw','#a5ec84',9)}pl.rolled=0;
   for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.16;shots.push({x:pl.x+pl.fx*9,y:pl.y+pl.fy*9,vx:Math.cos(q)*v,vy:Math.sin(q)*v,own:1,wpn:m,kb:end?160:45,r:bow?3.5:5,d:0,l:h.far/v+.12,c:bow?'#d8f0a0':'#c8b4ff',pc:bow?rk('pierce'):0})}
   sfx(bow?'swing':'spark')}
-let snares=[],stars=[];
+let snares=[],stars=[],shut=[];
+// Ivy's trap: a steel jaw trap, pegged to the ground by a chain. shut holds the ones that have just closed
+const TRAP=(()=>{const b=T(),j=T(),R=.56;b.add(C8,'#4a3826',0,0,0,.68,.035,.68).add(B,'#59636e',0,.06,0,1.3,.05,.14).add(B,'#59636e',0,.06,0,.14,.05,.8).add(C8,'#2e3640',0,.08,0,.21,.03,.21).add(C8,'#e0503a',0,.1,0,.17,.04,.17,{glow:.25});
+  for(const s of[1,-1])b.add(B,'#8a96a2',s*.68,.1,0,.2,.1,.3).add(C8,'#d9a441',s*.6,.06,0,.06,.14,.06);
+  for(let i=0;i<4;i++)b.add(Tor(.24,8,5),i%2?'#8a96a2':'#6d7884',.84+i*.12,.06,.05+i*.05,.085,.085,.06,{ry:-.4,rx:i%2?.9:0});b.add(C8,'#8a5c38',1.34,-.1,.25,.07,.42,.07,{rz:-.2}).add(C8,'#c8a468',1.42,.31,.25,.085,.05,.085,{rz:-.2});
+  for(let i=0;i<=10;i++){const a=i/10*Math.PI,x=Math.cos(a)*R,z=Math.sin(a)*R;j.add(B,i%2?'#aeb9c4':'#98a4b0',x,0,z,.2,.08,.09,{ry:Math.PI/2-a});if(i&&i<10)j.add(K6,'#f2f6fa',x,.03,z,.06,.24,.06)}
+  return{b:b.mesh(),j:j.mesh()}})();
+function drawTraps(dt){const one=(s,q,k)=>{const M=trs(s.x/16,heightAt(s.x,s.y)+.02-(1-k)*.3,s.y/16,0,.5,0,.35+.65*k);put(TRAP.b,M);for(const r of[0,Math.PI])put(TRAP.j,mul(mul(M,trs(0,.1,0,0,r,0)),trs(0,0,0,-.1-q*1.3,0,0)))};
+  for(const s of snares)one(s,0,Math.min(1,(25-s.t)*6,s.t*3));for(const s of[...shut]){s.a+=dt;if(s.a>s.t||s.area!=area){shut=shut.filter(q=>q!=s);continue}one(s,Math.min(1,s.a*14),Math.min(1,(s.t-s.a)*4))}}
 const sigMax=()=>hr().ab[0].cd||0;
 function signature(){if(mode!='play'||busy||pl.dead||pl.leap||pl.sig>0||S.who=='hale'||!S.who)return;dismount();S.tut.sig=1;pl.sig=sigMax();
   if(S.who=='rowan'){pl.gale=1;pl.galeT=0;sfx('dash')}
@@ -78,7 +86,7 @@ function signature(){if(mode!='play'||busy||pl.dead||pl.leap||pl.sig>0||S.who=='
   hud()}
 function heroStep(dt){pl.sig-=dt;if(held.g&&S.who!='hale'){held.g=0;signature()}
   if(pl.gale>0){pl.gale-=dt;if((pl.galeT-=dt)<0){pl.galeT=.25;sfx('swing');parts.push({x:pl.x,y:pl.y,ring:40,t:.25,c:'#fff3d8'});for(const f of[...foes])if(!f.hide&&dist(f,pl)<40+(f.r||6))landHit(f,by('gale',.4,.55,.7),70);for(let i=0;i<shots.length;i++)if(!shots[i].own&&dist(shots[i],pl)<40)shots.splice(i--,1)}}
-  for(const s of[...snares]){s.t-=dt;if(s.t<0||s.area!=area){snares=snares.filter(q=>q!=s);continue}if(!foes.some(f=>!f.hide&&!f.d.fly0&&dist(f,s)<13+(f.r||6)))continue;snares=snares.filter(q=>q!=s);sfx('boom');puff(s.x,s.y,20,['#8fe06a','#4f9a4a'],80);parts.push({x:s.x,y:s.y,ring:36,t:.4,c:'#8fe06a'});const hold=by('snare',2,2.6,3.2);for(const f of[...foes])if(!f.hide&&dist(f,s)<36+(f.r||6)){f.stun=Math.max(f.stun||0,f.boss?.7:hold);wound(f,power()*1.1,s,0)}
+  for(const s of[...snares]){s.t-=dt;if(s.t<0||s.area!=area){snares=snares.filter(q=>q!=s);continue}if(!foes.some(f=>!f.hide&&!f.d.fly0&&dist(f,s)<13+(f.r||6)))continue;snares=snares.filter(q=>q!=s);sfx('boom');puff(s.x,s.y,20,['#8fe06a','#4f9a4a'],80);parts.push({x:s.x,y:s.y,ring:36,t:.4,c:'#8fe06a'});const hold=by('snare',2,2.6,3.2);shut.push({x:s.x,y:s.y,area,t:hold,a:0});for(const f of[...foes])if(!f.hide&&dist(f,s)<36+(f.r||6)){f.stun=Math.max(f.stun||0,f.boss?.7:hold);wound(f,power()*1.1,s,0)}
     if(has('rain')){const n=by('rain',6,8,10);for(let i=0;i<n;i++){const a=R()*6.283,d=R()*30;stars.push({t:.2+i*.14,x:s.x+Math.cos(a)*d,y:s.y+Math.sin(a)*d,d:power()*.4,c:'#d8f0a0',r:18})}}}
   for(const s of[...stars]){s.t-=dt;if(s.f&&s.f.hp>0){s.x=s.f.x;s.y=s.f.y}if(s.t<.2&&!s.drop){s.drop=1;for(let i=0;i<7;i++)parts.push({x:s.x,y:s.y,vx:0,vy:0,g:0,h:1+i*.55,vh:-6,t:.12+i*.03,c:i%2?'#ffffff':s.c,s:2})}if(s.t<0){stars=stars.filter(q=>q!=s);blast(s.x,s.y,s.r,s.d,s.c,has('scorch')?2:1);sfx('hit')}}
   $('cool2').style.background=pl.sig>0?`conic-gradient(#0a262fcc ${pl.sig/sigMax()*360}deg,#0000 0)`:'none';

@@ -56,7 +56,7 @@ function draw(){const dt=draw.dt,title=mode=='title';if(title)orbit.yaw=clock*.0
   if(near3(P.bell.x*16,P.bell.y*16)){const y=rawH(P.bell.x*16,(P.bell.y-2)*16),won=S.q.main>2;put(OBM.tower,trs(P.bell.x,y,P.bell.y-2),0,0,1);put(OBM[won?'bell1':'bell0'],trs(P.bell.x,y+3.65,P.bell.y-2,0,0,won?Math.sin(clock*2.2)*(S.q.main==4?.12:.35):.09),0,0,1)}
   for(const p of PEOPLE)if(!p.hid?.()&&near3(p.x,p.y,34)){const y=heightAt(p.x,p.y),R=LOOKS[p.id];turn(p,p.ang??1.57,dt,8);if(p.beast){const G=rig('stag');pose(G,beastPose(G,0),trs(p.x/16,y,p.y/16,0,-p.fa,0,.74),0,0)}else pose(R,walkPose(0,0,{bob:Math.sin(clock*2+p.x)*.014,look:Math.sin(clock*.5+p.x)*.25}),trs(p.x/16,y,p.y/16,0,-p.fa,0,R.s),0,0);const mk=!title&&QMARK(p);if(mk)put(OBM[mk],trs(p.x/16,y+1.95+Math.sin(clock*3.5)*.08,p.y/16,0,clock*2,0,1.1))}
   }
-  if(!title){heroModel(dt);friendDraw(dt,near3,light);drawLoot(light)}for(const f of foes)if(near3(f.x,f.y))foeModel(f,dt);
+  if(!title){heroModel(dt);drawTraps(dt);friendDraw(dt,near3,light);drawLoot(light)}for(const f of foes)if(near3(f.x,f.y))foeModel(f,dt);
   const hy=(pl.gh||0)+.7;if(!title&&E.nt>.05)light(pl.x/16,hy+1,pl.y/16,S.charm=='lamp'?10.5:6.5,[1.15*E.nt,.8*E.nt,.42*E.nt]);for(const s of shots){const c=c3(s.c);light(s.x/16,heightAt(s.x,s.y)+.9,s.y/16,4,c.map(v=>v/255*1.1))}
   L.sort((a,b)=>a[0]-b[0]);const l4=new Float32Array(NL*4),lc=new Float32Array(NL*3);for(let i=0;i<NL;i++){const q=L[i];l4[i*4+3]=.01;if(q){l4.set(q.slice(1,5),i*4);lc.set(q[5],i*3)}}
   // sun shadows
@@ -70,7 +70,7 @@ function draw(){const dt=draw.dt,title=mode=='title';if(title)orbit.yaw=clock*.0
   // sky, sea, ground marks
   const ty=Math.tan(fov/2),sc=(i,k)=>[Vw[i]*k,Vw[4+i]*k,Vw[8+i]*k];gl.useProgram(SKY.p);gl.depthFunc(gl.LEQUAL);set(SKY,{uX:sc(0,ty*view.asp),uY:sc(1,ty),uZ:sc(2,1),...E});gl.bindVertexArray(QUAD.vao);gl.drawArrays(gl.TRIANGLES,0,6);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);if(!area?.void){gl.useProgram(WAT.p);gl.bindTexture(gl.TEXTURE_2D,shoreT);set(WAT,{uLiq:area?area.liq:[0,0,0,0],uVP:VP,uC:[cx,0,cz],uT:clock,uN:N,uEye:eye,uFogR:fogR,...E});gl.drawArrays(gl.TRIANGLES,0,6)}
-  gl.depthMask(false);gl.disable(gl.DEPTH_TEST);for(const s of snares)decal(0,trs(s.x/16,heightAt(s.x,s.y)+.05,s.y/16,0,0,0,.95),[.45,.85,.35,1],.55+Math.sin(clock*4)*.1);for(const z of zones)decal(0,trs(z.x/16,heightAt(z.x,z.y)+.05,z.y/16,0,0,0,z.r/16),[.93,.2,.14,1],1-z.t/z.m);
+  gl.depthMask(false);gl.disable(gl.DEPTH_TEST);for(const s of snares)decal(0,trs(s.x/16,heightAt(s.x,s.y)+.05,s.y/16,0,0,0,.95),[.45,.85,.35,.45],.3+Math.sin(clock*4)*.1);for(const z of zones)decal(0,trs(z.x/16,heightAt(z.x,z.y)+.05,z.y/16,0,0,0,z.r/16),[.93,.2,.14,1],1-z.t/z.m);
   foeMarks();for(const f of foes)if(f.boss&&f.st=='charge'&&!f.n){const a=Math.atan2(f.ay,f.ax);decal(4,trs((f.x+f.ax*75)/16,heightAt(f.x,f.y)+.05,(f.y+f.ay*75)/16,0,-a,0,4.7,1,.75),[.93,.2,.14,.8])}
   if(!title&&!boss&&!busy&&!area)trail();
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
